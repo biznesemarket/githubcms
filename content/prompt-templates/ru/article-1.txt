@@ -1,0 +1,71 @@
+# Article Template — Variant 1 (GEO-ЛОНГРИД / EXPERT)
+
+## Как использовать
+
+### Шаг 1: Заполни переменные
+Замени ТОЛЬКО три переменные:
+- `{INPUT}` = тема статьи (2-4 предложения: о чём, для кого, главная выгода)
+- `{KEYWORDS}` = ключевые слова через запятую (5-8 шт.)
+- `{SECTION}` = **[Раздел 1] / [Раздел 2] / [Раздел 3]** — в какой раздел меню попадёт статья
+
+Пример: `{INPUT}` = "Как настроить JSON-LD разметку для AI-видимости сайта. Пошаговый гайд с примерами кода и проверкой через Google Rich Results Test." `{KEYWORDS}` = "JSON-LD, Schema.org, AI-видимость, Featured Snippets, микроразметка" `{SECTION}` = [Раздел 1]
+
+### Шаг 2: Отправь в ChatGPT/Claude
+Скопируй ВЕСЬ текст от SECTION_0 до конца файла → вставь в AI.
+
+### Шаг 3: Получи HTML
+AI выдаст HTML из 18 секций (~100KB). БЕЗ header, footer, nav.
+
+### Шаг 4: Сохрани как src/pages/Article[Название].vue
+Создай новый .vue файл в `src/pages/`.
+
+### Шаг 5: Добавь в routes.ts и меню
+Пропиши маршрут в `src/routes.ts` и ссылку в `AppNavbar.vue` (в выпадающем меню нужного раздела).
+
+### Особенности Variant 1
+- **Стиль: HOME-3** — GEO-лонгрид с таблицами, E-E-A-T, статистикой
+- **18 секций:** hero → answer-first → TL;DR → карточки → проблема/решение → статистика → сравнение → AI-механизмы → Featured Snippet → pipeline → E-E-A-T → текст+изображение → таблица данных → кейсы → выгоды → roadmap → FAQ → CTA
+- **Объём:** 80-120 КБ HTML
+- **Для кого:** экспертные статьи, SEO/GEO-разборы, технические обзоры
+
+---
+
+SECTION_0::MAIN::Сгенерируй HTML-код статьи на тему: "{INPUT}{KEYWORDS}". Эта статья будет опубликована в разделе сайта: {SECTION}. Выведи ТОЛЬКО HTML — без комментариев, без markdown, без ```html. ЗАПРЕЩЕНО: <header>, <footer>, <nav>, <html>, <head>, <body>. Стиль: GEO-лонгрид (как Главная 3). 18 секций. Целевой объём: 80-120 КБ. var(--color-*), Bootstrap 5, inline-стили.
+
+SECTION_1::HERO::Выведи ТОЛЬКО HTML. Hero с градиентным фоном на тему "{INPUT}{KEYWORDS}". Структура: <section class="position-relative overflow-hidden" style="min-height:500px;background:linear-gradient(135deg,#0f0720,#2d1060,#4c1d95)"><div class="position-absolute top-0 start-0 w-100 h-100" style="background:radial-gradient(ellipse at 30% 50%,rgba(124,58,237,0.25) 0%,transparent 70%)"></div><img src="https://pixinlink.ru/api/v1/1440x600/опиши АБСТРАКТНЫЙ ФОН ПО ТЕМЕ СТАТЬИ]&style=artistic" alt="" class="position-absolute top-0 start-0 w-100 h-100" style="object-fit:cover;opacity:0.08"><div class="container position-relative py-5" style="z-index:2"><div class="row align-items-center" style="min-height:450px"><div class="col-lg-8 text-white py-4"><p class="text-uppercase mb-2 opacity-75" style="font-size:12px;letter-spacing:3px;color:#c4b5fd">{SECTION}</p><h1 class="fw-bold mb-3 lh-sm" style="font-size:40px">[H1 — 7-12 СЛОВ. С ЦИФРОЙ. БЕЗ ДВОЕТОЧИЙ.]</h1><p class="lead mb-4 opacity-85" style="max-width:560px;font-size:17px">[2 ПРЕДЛОЖЕНИЯ: О ЧЁМ СТАТЬЯ + ЧТО ЧИТАТЕЛЬ ПОЛУЧИТ. С ЦИФРОЙ.]</p></div><div class="col-lg-4"><div class="d-flex flex-column gap-3"><div class="rounded-4 p-4 text-center text-white" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(8px)"><div class="fw-bold mb-1" style="font-size:28px;color:#c4b5fd">[ВРЕМЯ ЧТЕНИЯ]</div><div class="small opacity-75">мин. чтения</div></div><div class="rounded-4 p-4 text-center text-white" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(8px)"><div class="fw-bold mb-1" style="font-size:28px;color:#c4b5fd">[КОЛ-ВО СЕКЦИЙ]</div><div class="small opacity-75">разделов</div></div></div></div></div></div></section>. Объём: 4-6 КБ.
+
+SECTION_2::ANSWER_FIRST::Выведи ТОЛЬКО HTML. Прямой ответ — главный тезис статьи. Структура: <section class="block block-answer py-4" style="background:var(--color-answer-bg)"><div class="container"><div class="row justify-content-center"><div class="col-lg-10"><p class="block-answer-text text-white mb-0" style="font-size:18px;line-height:1.7">[60-100 СЛОВ. ПРЯМОЙ ОТВЕТ НА ГЛАВНЫЙ ВОПРОС. Первое предложение = самодостаточный ответ. 2-3 цифры, 1 источник.]</p></div></div></div></section>. Объём: 1-2 КБ.
+
+SECTION_3::TLDR_FACTS::Выведи ТОЛЬКО HTML. TL;DR (слева) + 6 карточек фактов (справа). Структура как в home-3: col-lg-4 (TL;DR + определение) + col-lg-8 (6 карточек col-md-6). Каждая карточка: заголовок + описание с цифрой + источник. Объём: 5-7 КБ.
+
+SECTION_4::CARDS::Выведи ТОЛЬКО HTML. 4 иконные карточки на тему "{INPUT}{KEYWORDS}" — ключевые аспекты темы. Структура: <section class="py-5" style="background:var(--color-bg-muted)"> → 4 карточки col-md-6 col-lg-3 с круглыми иконками. Объём: 6-8 КБ.
+
+SECTION_5::PROBLEM_SOLUTION::Выведи ТОЛЬКО HTML. Проблема → Решение → Результат — 3 карточки в ряд. Структура: карточка Проблема (красный акцент), карточка Решение (фиолетовый accent border-top), карточка Результат (зелёная метрика). Объём: 6-8 КБ.
+
+SECTION_6::STATS::Выведи ТОЛЬКО HTML. 6 статистик в 2 колонки с иконками ◆. Каждая: цифра + описание + источник. Объём: 5-7 КБ.
+
+SECTION_7::COMPARISON::Выведи ТОЛЬКО HTML. Таблица сравнения: 3 подхода (рекомендуемый + 2 альтернативы), 8-10 критериев. Тёмный градиентный заголовок. Объём: 6-8 КБ.
+
+SECTION_8::HOW_AI_WORKS::Выведи ТОЛЬКО HTML. 4 механизма работы технологии/метода. Карточки col-md-6 с градиентными кругами и бейджами влияния. Объём: 6-8 КБ.
+
+SECTION_9::SNIPPET::Выведи ТОЛЬКО HTML. Featured Snippet — прямой ответ на главный вопрос темы. Карточка с левой accent-рамкой + 4 подтверждающих факта. Объём: 3-5 КБ.
+
+SECTION_10::PIPELINE::Выведи ТОЛЬКО HTML. 6-7 этапов с нумерованными кругами. Каждый этап: номер, заголовок, описание 40-60 слов, бейджи срока и результата. Объём: 8-12 КБ.
+
+SECTION_11::EAT::Выведи ТОЛЬКО HTML. E-E-A-T — 4 карточки (Experience, Expertise, Authority, Trust) + тёмный CTA-блок. Каждая карточка: буква в круге, заголовок, описание, 2 bullet-пункта. Объём: 8-12 КБ.
+
+SECTION_12::TEXT_IMAGE::Выведи ТОЛЬКО HTML. Изображение слева + текст справа с 3 нумерованными пунктами + мини-таблица сравнения. Объём: 4-6 КБ.
+
+SECTION_13::ENTITY_TABLE::Выведи ТОЛЬКО HTML. Таблица «Форматирование данных» — 8-10 строк: тип данных | формат | применение. Тёмный градиентный заголовок. Объём: 5-7 КБ.
+
+SECTION_14::CASES::Выведи ТОЛЬКО HTML. 3 кейса — карточки col-lg-4 с градиентным верхом, метриками и сроками. Объём: 6-8 КБ.
+
+SECTION_15::BENEFITS::Выведи ТОЛЬКО HTML. 8 выгод в 4×2 сетке (col-md-6). Каждая: круг ◆ + заголовок с цифрой + описание + источник. Объём: 6-8 КБ.
+
+SECTION_16::ROADMAP::Выведи ТОЛЬКО HTML. Таблица roadmap: 4-5 фаз с периодами, действиями и результатами + вывод. Объём: 4-6 КБ.
+
+SECTION_17::FAQ::Выведи ТОЛЬКО HTML. 12-15 вопросов в 2-колоночной сетке (col-md-6). Каждый вопрос: H4 + ответ 40-70 слов. Самодостаточные ответы. Объём: 14-20 КБ.
+
+SECTION_18::CTA::Выведи ТОЛЬКО HTML. Финальный CTA — тёмный градиент, H2 с глаголом, 3 метрики, 2 кнопки. Структура как SECTION_21 в home-3. Объём: 3-5 КБ.
+
+ТРЕБОВАНИЯ: ТОЛЬКО HTML. var(--color-*). Абзацы ≤4 предложений. Цифры с источниками. Без «возможно». Целевой объём: 80-120 КБ. Секции разделены чередованием фона.

@@ -1,0 +1,83 @@
+name: Deploy Free
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Free (RU + EN)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VITE_EDITION: free
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - name: Build RU
+        env:
+          VITE_LOCALE: ru
+          VITE_EDITION: free
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL_RU || 'https://githubcms.ru' }}
+        run: npm run build
+      - run: mv dist dist-ru
+      - name: Build EN
+        env:
+          VITE_LOCALE: en
+          VITE_EDITION: free
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL_EN || 'https://githubcms.com' }}
+        run: npm run build
+      - run: mv dist dist-en
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist-ru
+          path: dist-ru/
+          retention-days: 7
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist-en
+          path: dist-en/
+          retention-days: 7
+
+  deploy:
+    name: Deploy to VPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    if: ${{ vars.DEPLOY_VPS_ENABLED == 'true' }}
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist-artifacts/
+      - name: Configure SSH
+        shell: bash
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
+      - name: Rsync to VPS
+        shell: bash
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          DEPLOY_PATH_RU: ${{ vars.DEPLOY_PATH_RU_FREE || vars.DEPLOY_PATH_RU }}
+          DEPLOY_PATH_EN: ${{ vars.DEPLOY_PATH_EN_FREE || vars.DEPLOY_PATH_EN }}
+        run: |
+          set -euo pipefail
+          rsync -az --no-times --no-perms --delete -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-ru/ "$VPS_USER@$VPS_HOST:${DEPLOY_PATH_RU:-/var/www/github-cms-free/ru}"
+          rsync -az --no-times --no-perms --delete -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-en/ "$VPS_USER@$VPS_HOST:${DEPLOY_PATH_EN:-/var/www/github-cms-free/en}"

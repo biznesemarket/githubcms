@@ -1,0 +1,54 @@
+# Article Template — Variant 2 (ДИЗАЙНЕРСКИЙ / HOME-4 СТИЛЬ)
+
+## Как использовать
+
+### Шаг 1: Заполни переменные
+- `{INPUT}` = тема статьи (2-4 предложения)
+- `{KEYWORDS}` = ключевые слова (5-8 шт.)
+- `{SECTION}` = **[Раздел 1] / [Раздел 2] / [Раздел 3]**
+
+### Шаг 2-5: Отправь в AI → получи HTML → сохрани как .vue → добавь в routes и меню
+
+### Особенности Variant 2
+- **Стиль: HOME-4** — зигзаги, аккордеон, тёмные вставки, горизонтальные карточки
+- **16 секций:** split-hero → trust-strip → горизонтальные карточки → изображение+текст → метрики → зигзаг (3 ряда) → таймлайн → тёмная секция → процесс → отзывы → аккордеон FAQ → изображение+текст 2 → выгоды → тёмный CTA → навигация
+- **Объём:** 80-110 КБ
+- **Для кого:** визуальные обзоры, продуктовые статьи, кейсы
+
+---
+
+SECTION_0::MAIN::Сгенерируй HTML статьи на тему: "{INPUT}{KEYWORDS}". Раздел: {SECTION}. ТОЛЬКО HTML. ЗАПРЕЩЕНО: header, footer, nav, html, head, body. 16 секций. 80-110 КБ. var(--color-*), Bootstrap 5, inline-стили.
+
+SECTION_1::SPLIT_HERO::Выведи ТОЛЬКО HTML. Изображение СПРАВА (col-lg-5), текст СЛЕВА (col-lg-7). <section class="py-5" style="background:linear-gradient(135deg,#0f0720,#2d1060,#1a0a2e);min-height:500px"><div class="container"><div class="row align-items-center" style="min-height:440px"><div class="col-lg-7 text-white py-4"><p class="text-uppercase mb-2 opacity-75" style="font-size:12px;letter-spacing:3px;color:#c4b5fd">{SECTION}</p><h1 class="fw-bold mb-4 lh-sm" style="font-size:38px">[H1 — 7-12 СЛОВ. С ЦИФРОЙ.]</h1><p class="lead mb-4 opacity-85" style="max-width:500px;font-size:17px">[2 ПРЕДЛОЖЕНИЯ.]</p><div class="d-flex flex-wrap gap-3"><a href="#" class="btn btn-primary btn-lg px-5 py-3 fw-bold" style="border-radius:12px;background:linear-gradient(135deg,#7c3aed,#8b5cf6)">[ТЕКСТ КНОПКИ]</a></div></div><div class="col-lg-5 text-center mt-4 mt-lg-0"><img src="https://pixinlink.ru/api/v1/500x500/опиши ИЗОБРАЖЕНИЕ]&style=minimal" alt="" class="img-fluid rounded-4" style="box-shadow:0 20px 60px rgba(0,0,0,0.4)"></div></div></div></section>. Объём: 4-6 КБ.
+
+SECTION_2::TRUST_STRIP::Выведи ТОЛЬКО HTML. Полоса из 4-5 метрик в строку (col-6 col-md). Каждая: цифра + подпись. border-top/bottom. Объём: 1-2 КБ.
+
+SECTION_3::HORIZONTAL_CARDS::Выведи ТОЛЬКО HTML. 3 горизонтальные карточки (иконка слева + текст справа). col-md-6 col-lg-4. Объём: 4-6 КБ.
+
+SECTION_4::IMAGE_LEFT_TEXT_RIGHT::Выведи ТОЛЬКО HTML. Изображение СЛЕВА + текст СПРАВА с 3 нумерованными пунктами + кнопка. Фон var(--color-bg-muted). Объём: 4-6 КБ.
+
+SECTION_5::STATS_GRID::Выведи ТОЛЬКО HTML. 6 метрик в сетке 2×3 (col-sm-6 col-lg-4). Каждая: эмодзи + цифра + заголовок + описание. Объём: 4-6 КБ.
+
+SECTION_6::FEATURE_ZIGZAG::Выведи ТОЛЬКО HTML. 3 чередующихся ряда: текст→изображение, изображение→текст, текст→изображение. Ряд 2 — изображение слева через order-lg-0/order-lg-1. Каждый ряд: H3 + описание 50-70 слов + 2 bullet-пункта + PixInLink изображение. Фон var(--color-bg-muted). Объём: 8-12 КБ.
+
+SECTION_7::TIMELINE::Выведи ТОЛЬКО HTML. Вертикальная линия времени — 5 этапов. Каждый: круг с номером, заголовок, описание 30-50 слов, бейдж срока. Вертикальная черта между этапами (border-left на position:absolute). Объём: 6-8 КБ.
+
+SECTION_8::DARK_SPLIT::Выведи ТОЛЬКО HTML. Тёмная секция: изображение слева + текст справа + 2 метрики + кнопка. Фон linear-gradient(#0f0720,#2d1060). Белый текст. Объём: 4-6 КБ.
+
+SECTION_9::PROCESS::Выведи ТОЛЬКО HTML. 4 шага в строку (col-sm-6 col-lg-3). Каждый: круг с номером, заголовок, описание 20-30 слов, бейдж времени. Объём: 4-6 КБ.
+
+SECTION_10::TESTIMONIALS::Выведи ТОЛЬКО HTML. 4 отзыва в 2×2 (col-md-6). Каждый: инициалы в круге, имя/должность, текст 40-70 слов с цифрой. Объём: 5-7 КБ.
+
+SECTION_11::FAQ_ACCORDION::Выведи ТОЛЬКО HTML. Аккордеон FAQ — 8-10 вопросов. Каждый: card с card-header (кнопка data-bs-toggle="collapse" data-bs-target="#faq[N]") и раскрывающимся ответом. Первый вопрос открыт (class="collapse show"). Объём: 8-12 КБ.
+
+SECTION_12::IMAGE_RIGHT_TEXT_LEFT::Выведи ТОЛЬКО HTML. Изображение СПРАВА + текст СЛЕВА с 3 пунктами ◆ + кнопка. Фон var(--color-bg-muted). Объём: 3-5 КБ.
+
+SECTION_13::BENEFITS_LIST::Выведи ТОЛЬКО HTML. 6 выгод в 2 колонки (col-md-6). Каждая: круг с ✓ + заголовок + описание. Объём: 4-6 КБ.
+
+SECTION_14::DARK_CTA::Выведи ТОЛЬКО HTML. Тёмный CTA-баннер: H2, описание, 2 кнопки, гарантия. Фон linear-gradient(#0f0720,#2d1060). Белый текст. Объём: 2-4 КБ.
+
+SECTION_15::NAV_CARDS::Выведи ТОЛЬКО HTML. 3 навигационные карточки-ссылки (col-md-4). Каждая: заголовок + описание + стрелка →. Ссылки: /blog/, /templates/, /about/. Объём: 2-3 КБ.
+
+SECTION_16::FOOTER_NOTE::Выведи ТОЛЬКО HTML. Микро-завершение: текст о разделе {SECTION} + примечание. <section class="py-3" style="background:var(--color-bg-muted);border-top:1px solid var(--color-border)"><div class="container"><p style="font-size:13px;color:var(--color-text-muted)">[Статья из {SECTION}. Создана по промпт-шаблону article-2.txt.]</p></div></section>. Объём: 0.5 КБ.
+
+ТРЕБОВАНИЯ: ТОЛЬКО HTML. var(--color-*). Абзацы ≤4 предложений. Цифры с источниками. 80-110 КБ.

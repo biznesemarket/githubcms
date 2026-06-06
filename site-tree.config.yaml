@@ -1,0 +1,60 @@
+# Site tree configuration — single source of truth for menu structure.
+# Folder order here = order in navigation menu.
+# Each entry must have a corresponding folder under content/{locale}/.
+
+order:
+  - id: home
+    path: /
+    title:
+      ru: Главная
+      en: Home
+    component: PageView
+    props:
+      slug: "home-variant-1"
+
+  - id: about
+    path: /about/
+    title:
+      ru: О компании
+      en: About
+
+  - id: service
+    path: /service/
+    title:
+      ru: Наш Сервис
+      en: Our Service
+
+  - id: blog
+    path: /blog/
+    title:
+      ru: Блог
+      en: Blog
+    dropdown: false
+
+  - id: contact
+    path: /contact/
+    title:
+      ru: Контакты
+      en: Contact
+    dropdown: false
+
+# Slugs to exclude from routing (content blocks, not standalone pages)
+skipSlugs:
+  - blog-hero
+
+# Organization data for JSON-LD schema.
+# Override via env vars: ORG_NAME, ORG_LEGAL_NAME, ORG_INN, ORG_KPP, ORG_ADDRESS,
+# ORG_PHONE, ORG_EMAIL, ORG_PRICE_RANGE, ORG_CURRENCY, ORG_PAYMENT, ORG_AREA_SERVED.
+org:
+  name: "[Название вашей организации]"
+  legalName: "[Юридическое название]"
+  foundingDate: "2025"
+  inn: "[ИНН]"
+  kpp: "[КПП]"
+  address: "[Адрес]"
+  phone: "[Телефон]"
+  email: "[Email]"
+  priceRange: "[Ценовой диапазон]"
+  currenciesAccepted: RUB
+  paymentAccepted: Online
+  areaServed: "[Регион]"

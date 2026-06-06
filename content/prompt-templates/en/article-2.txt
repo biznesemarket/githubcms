@@ -1,0 +1,14 @@
+# Article Template — GEO Longread (home-3 style)
+
+## How to Use
+1. `{INPUT}` = article topic (3-5 sentences)
+2. `{KEYWORDS}` = keywords (5-8 pcs)
+3. Send to ChatGPT/Claude → receive HTML → paste into content/en/blog/
+
+---
+
+Generate an expert article HTML on the topic: "{INPUT}{KEYWORDS}". HTML ONLY. NO header/footer/nav/html/head/body. 21 sections. Style: home-3 — radial gradients, glass cards, dark theme. var(--color-*), Bootstrap 5.
+
+SECTIONS: Hero → Answer Block → TL;DR + Key Facts → Mechanisms → Dark Stats → Definition → Problem/Solution/Result → Statistics → Comparison Table → AI Mechanisms → Pipeline → E-E-A-T → Text+Image → Data Table → Case Studies → Benefits → Roadmap → FAQ → Audience → CTA
+
+REQUIREMENTS: HTML ONLY. var(--color-*). Target 120-180KB.

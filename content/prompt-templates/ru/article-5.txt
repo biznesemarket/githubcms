@@ -1,0 +1,53 @@
+# Article Template — Variant 5 (GLASS / HOME-5 СТИЛЬ)
+
+## Как использовать
+
+### Шаг 1: Заполни переменные
+- `{INPUT}` = тема статьи (2-4 предложения)
+- `{KEYWORDS}` = ключевые слова (5-8 шт.)
+- `{SECTION}` = **[Раздел 1] / [Раздел 2] / [Раздел 3]**
+
+### Шаг 2-5: Отправь в AI → получи HTML → сохрани как .vue → добавь в routes и меню
+
+### Особенности Variant 5
+- **Стиль: HOME-5** — glass-морфизм, до/после, крупные цифры, асимметрия, тёмные карточки на светлом
+- **16 секций:** glass hero (стеклянные метрики) → floating cards → big numbers → before/after → градиентный баннер → feature grid (2+3) → img+метрики → отзывы → 3 шага со стрелками → тёмные карточки → гарантия → FAQ минималистичный → img+текст → тёмный CTA с волной → навигация → микро-футер
+- **Объём:** 80-110 КБ
+
+---
+
+SECTION_0::MAIN::Сгенерируй HTML статьи на тему: "{INPUT}{KEYWORDS}". Раздел: {SECTION}. ТОЛЬКО HTML. ЗАПРЕЩЕНО: header, footer, nav, html, head, body. 16 секций. 80-110 КБ. var(--color-*), Bootstrap 5. backdrop-filter для стекла.
+
+SECTION_1::GLASS_HERO::Hero: изображение СПРАВА + текст СЛЕВА + 2 стеклянные метрики поверх изображения. <section class="py-5 position-relative overflow-hidden" style="min-height:580px;background:linear-gradient(135deg,#0f0720,#1e0a3c,#2d1060)"><div class="position-absolute top-0 end-0 w-50 h-100" style="background:radial-gradient(ellipse at center,rgba(124,58,237,0.3) 0%,transparent 70%)"></div><div class="container position-relative" style="z-index:2"><div class="row align-items-center" style="min-height:520px"><div class="col-lg-7 text-white py-4"><p class="text-uppercase mb-2 opacity-75" style="font-size:11px;letter-spacing:4px;color:#c4b5fd">{SECTION}</p><h1 class="fw-bold mb-4 lh-sm" style="font-size:46px">[H1 — 7-10 СЛОВ. С ЦИФРОЙ.]</h1><p class="lead mb-4 opacity-85" style="max-width:500px;font-size:17px">[2 ПРЕДЛОЖЕНИЯ.]</p><div class="d-flex flex-wrap gap-3"><a href="#" class="btn btn-primary btn-lg px-5 py-3 fw-bold" style="border-radius:14px;background:linear-gradient(135deg,#7c3aed,#a78bfa);box-shadow:0 8px 30px rgba(124,58,237,0.4)">[ТЕКСТ КНОПКИ]</a></div></div><div class="col-lg-5 position-relative mt-4 mt-lg-0"><img src="https://pixinlink.ru/api/v1/500x500/опиши ИЗОБРАЖЕНИЕ]&style=artistic" alt="" class="img-fluid rounded-4" style="position:relative;z-index:1;box-shadow:0 25px 80px rgba(0,0,0,0.5)"><div class="position-absolute top-50 end-0 translate-middle-y p-3 rounded-4 text-white" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);z-index:2"><div class="fw-bold" style="font-size:22px;color:#c4b5fd">[ЦИФРА]</div><div class="small opacity-75">[ПОДПИСЬ]</div></div><div class="position-absolute bottom-0 start-0 p-3 rounded-4 text-white" style="background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);z-index:2"><div class="fw-bold" style="font-size:22px;color:#c4b5fd">[ЦИФРА]</div><div class="small opacity-75">[ПОДПИСЬ]</div></div></div></div></div></section>. 4-6 КБ.
+
+SECTION_2::FLOATING_CARDS::3 смещённые карточки — 2-я выше на 48px (d-none d-lg-block на десктопе, d-block d-lg-none на мобиле). Фон var(--color-bg-muted). Иконка ◈▣⬢, заголовок, описание 40-60 слов с цифрой. 5-7 КБ.
+
+SECTION_3::BIG_NUMBERS::4 гигантских градиентных числа в строку (col-6 col-md-3). 48px gradient text (-webkit-background-clip:text). Заголовок + контекст. 2-3 КБ.
+
+SECTION_4::BEFORE_AFTER::«До» vs «После» — две колонки (col-md-6). Левая: красный header «ДО» + 3 пункта ❌. Правая: зелёный header «ПОСЛЕ» + 3 пункта ✅ + border:2px solid var(--color-accent). 5-7 КБ.
+
+SECTION_5::GRADIENT_BANNER::Полноширинный фиолетовый баннер: H2, описание, 3 стеклянные метрики (backdrop-filter:blur). Фон var(--color-accent)→#6d28d9→#4c1d95. 2-4 КБ.
+
+SECTION_6::FEATURE_GRID::Асимметричная сетка: РЯД 1 — 2 карточки col-md-6. РЯД 2 — 3 карточки col-md-4. Каждая: иконка в квадрате (44px gradient) + заголовок + описание 25-40 слов. 6-8 КБ.
+
+SECTION_7::IMAGE_LEFT_STATS::Изображение слева (PixInLink 520x420) + сетка 2×2 метрики справа (col-6). H2 + описание 40-60 слов + 4 метрики в p-3 rounded-3. 4-6 КБ.
+
+SECTION_8::TESTIMONIAL_ROW::3 отзыва в ряд (col-md-4). Каждый: ★★★★★, текст 50-70 слов с цифрой, инициалы в круге (36px), имя, должность. 5-7 КБ.
+
+SECTION_9::HOW_IT_WORKS::3 шага с → стрелками. Карточки col-md-4 col-lg-3 + стрелки col-auto d-none d-lg-flex. Каждая: круг 60px с номером, заголовок, описание 25-40 слов. Фон var(--color-bg-muted). 4-6 КБ.
+
+SECTION_10::DARK_CARDS::4 тёмные карточки на светлом фоне (col-md-6). Фон #1a0a2e→#2d1060, белый текст. Заголовок + описание 40-60 слов. 5-7 КБ.
+
+SECTION_11::GUARANTEE::Центрированная «печать» гарантии: круг с dashed border #198754 + число + H3 + описание 30-50 слов + кнопка btn-success. 3-5 КБ.
+
+SECTION_12::FAQ_MINIMAL::Минималистичный FAQ — 8 вопросов без карточек. Каждый: H4 (color:var(--color-accent)) + ответ 35-60 слов. Разделены border-bottom. 6-10 КБ.
+
+SECTION_13::IMAGE_RIGHT_CLEAN::Изображение СПРАВА + сплошной текст СЛЕВА (без списков). H2 + описание 60-90 слов + кнопка + доп.инфо. Фон var(--color-bg-muted). 3-5 КБ.
+
+SECTION_14::DARK_FINAL::Тёмный CTA с волной-переходом сверху (height:30px, gradient to transparent). H2, описание, 2 кнопки. Фон #0f0720→#1e0a3c. 2-4 КБ.
+
+SECTION_15::NAV_CARDS::3 навигационные карточки-ссылки (col-md-4). Заголовок + описание + стрелка →. Ссылки: /blog/, /templates/, /about/. 2-4 КБ.
+
+SECTION_16::MINI_FOOTER::Строка из 4 текстовых ссылок (col-6 col-md-3) + примечание о разделе {SECTION}. border-top. 1-2 КБ.
+
+ТРЕБОВАНИЯ: ТОЛЬКО HTML. var(--color-*). backdrop-filter для стекла. Цифры с источниками. 80-110 КБ.

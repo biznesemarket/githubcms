@@ -1,0 +1,20 @@
+# Contact Template — GEO Landing (home-3 style, 4 sections)
+
+## How to Use
+1. `{INPUT}` = company contacts (email, phone, address, social links, 3-5 sentences)  
+2. `{KEYWORDS}` = keywords (5-8 pcs)
+3. Send to ChatGPT/Claude → receive HTML → paste into content/en/pages/contact.md
+
+---
+
+SECTION_0::MAIN::Generate a "Contact" HTML page: "{INPUT}{KEYWORDS}". HTML ONLY. NO header/footer/nav. 4 sections. Style: home-3. var(--color-*), Bootstrap 5.
+
+SECTION_1::HERO::Dark gradient hero with 4 glass contact cards (email, phone, Telegram, response time). Start with <section class="position-relative overflow-hidden" style="min-height:500px;background:linear-gradient(135deg,#0a0414,#1a0a2e,#2d1060)">
+
+SECTION_2::SPLIT::Two columns: contact details (left) + office photo (right).
+
+SECTION_3::FAQ::4 FAQs about contacting the company.
+
+SECTION_4::CTA::Final CTA on dark background.
+
+REQUIREMENTS: HTML ONLY. var(--color-*). Start with <section.

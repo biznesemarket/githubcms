@@ -1,0 +1,40 @@
+# About Template — GEO Landing (home-3 style, 14 sections)
+
+## How to Use
+1. `{INPUT}` = company description (3-5 sentences)  
+2. `{KEYWORDS}` = keywords (5-8 pcs)
+3. Send to ChatGPT/Claude → receive HTML → paste into content/en/pages/about.md
+
+---
+
+SECTION_0::MAIN::Generate an "About Company" HTML page on the topic: "{INPUT}{KEYWORDS}". HTML ONLY. NO header/footer/nav/html/head/body. 14 sections. Style: home-3 — radial gradients, glass cards. var(--color-*), Bootstrap 5.
+
+SECTION_1::HERO::Dark gradient hero with glass metrics. Start with <section class="position-relative overflow-hidden" style="min-height:600px;background:linear-gradient(135deg,#0a0414,#1a0a2e,#2d1060)">
+
+SECTION_2::ANSWER_FIRST::Featured snippet block. <section class="block block-answer py-4"> → direct answer about the company (60-80 words, 2-3 numbers)
+
+SECTION_3::MISSION_VALUES_SPLIT::Mission (left) + Values (right). 1 mission paragraph + 4 value cards.
+
+SECTION_4::KEY_FACTS::7 fact cards in 2-column grid. Each with a number and source.
+
+SECTION_5::CERTIFICATES::Requisites table + certificates grid.
+
+SECTION_6::TEAM::4 team member cards with photos (PixInLink).
+
+SECTION_7::TIMELINE::Vertical timeline with 5 milestones.
+
+SECTION_8::CASES::3 case studies in a row with metrics.
+
+SECTION_9::DARK_STATS::Dark stats banner with 4 metrics.
+
+SECTION_10::BENEFITS::8 benefits in 2-column layout.
+
+SECTION_11::IMAGE_RIGHT::Image right + text left with 3 bullet points.
+
+SECTION_12::REVIEWS::4 testimonials in 2x2 grid.
+
+SECTION_13::FAQ::12-15 FAQ cards in a grid.
+
+SECTION_14::CTA::Final CTA on dark background. Start with <section class="py-5 text-center text-white" style="background:linear-gradient(135deg,#0a0414,#1a0a2e,#2d1060)">
+
+REQUIREMENTS: HTML ONLY. var(--color-*). Every paragraph with a number. Target: 120-160KB.
