@@ -30,7 +30,9 @@ const markdown: MarkdownIt = new MarkdownIt({
     if (lang && hljs.getLanguage(lang)) {
       try {
         return hljs.highlight(str, { language: lang }).value;
-      } catch {}
+      } catch (e) {
+        if (import.meta.env.DEV) console.warn(`highlight.js error for language "${lang}":`, e);
+      }
     }
     // Return escaped source instead of empty string for unknown languages
     return markdown.utils.escapeHtml(str);

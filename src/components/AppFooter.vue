@@ -1,6 +1,22 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { siteConfig } from "../site.config";
 import { t } from "../i18n";
+
+const legalText = computed(() => {
+  const parts: string[] = [];
+  if (siteConfig.orgName) {
+    let prefix = siteConfig.orgName;
+    if (siteConfig.inn) prefix += `, ${t.footer.inn}: ${siteConfig.inn}`;
+    if (siteConfig.addressLegal) prefix += `, ${siteConfig.addressLegal}`;
+    parts.push(prefix);
+  } else if (siteConfig.addressLegal) {
+    parts.push(siteConfig.addressLegal);
+  }
+  if (siteConfig.phone1) parts.push(`${t.footer.phone}: ${siteConfig.phone1}`);
+  if (siteConfig.email1) parts.push(`${t.footer.email}: ${siteConfig.email1}`);
+  return parts.length ? parts.join(". ") + "." : "";
+});
 </script>
 
 <template>
@@ -34,7 +50,7 @@ import { t } from "../i18n";
           <h6>{{ t.footer.more }}</h6>
           <ul class="footer-links">
             <li><RouterLink to="/contact/">{{ t.footer.contact }}</RouterLink></li>
-            <li><RouterLink to="/service/">{{ t.footer.service }}</RouterLink></li>
+            <li><RouterLink to="/templates/">{{ t.footer.templates }}</RouterLink></li>
             <li><RouterLink to="/privacy/">{{ t.footer.privacy }}</RouterLink></li>
             <li><a href="/rss.xml">{{ t.footer.rss }}</a></li>
           </ul>
@@ -44,7 +60,7 @@ import { t } from "../i18n";
         <p>&copy; {{ new Date().getFullYear() }} {{ siteConfig.name }}</p>
       </div>
       <div class="footer-legal">
-        <span>&copy; {{ new Date().getFullYear() }} {{ siteConfig.name }}</span>
+        <span>{{ legalText }}</span>
       </div>
     </div>
   </footer>

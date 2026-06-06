@@ -8,12 +8,17 @@ loadProjectEnv();
 
 const args = process.argv.slice(2);
 const dirIndex = args.indexOf("--dir");
-const outputDir = path.resolve(dirIndex === -1 ? "dist" : args[dirIndex + 1]);
+const rawDir = dirIndex === -1 ? "dist" : args[dirIndex + 1];
+if (!rawDir || rawDir.startsWith("--")) {
+  console.error("Error: --dir requires a directory path argument.");
+  process.exit(1);
+}
+const outputDir = path.resolve(rawDir);
 const locale = process.env.VITE_LOCALE || "ru";
 const edition = process.env.VITE_EDITION || "free";
 const isPro = edition === "pro";
 const contentDir = path.join(process.cwd(), "content", locale, "blog");
-const siteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL || process.env.SITE_URL || "https://githubcms.com");
+const siteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL || process.env.SITE_URL || "http://localhost:5173");
 
 function normalizeSiteUrl(value) {
   return String(value).trim().replace(/\/+$/, "");

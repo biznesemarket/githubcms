@@ -9,17 +9,21 @@ function loadArticles() {
   const source = readFileSync(generatedPath, "utf8");
   const match = source.match(/export const articles = (\[[\s\S]*\])\s*as const/);
   if (!match) throw new Error("Could not parse articles.ts");
-  return JSON.parse(match[1]);
+  try {
+    return JSON.parse(match[1]);
+  } catch (e) {
+    throw new Error(`Failed to parse articles.ts JSON: ${e.message}`);
+  }
 }
 
 const articles = loadArticles();
 const locale = process.env.VITE_LOCALE || "ru";
-const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || "https://githubcms.com").replace(/\/+$/, "");
+const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || "http://localhost:5173").replace(/\/+$/, "");
 const isRu = locale === "ru";
-const siteName = "GitHub CMS";
-const siteDescription = isRu
-  ? "Статический сайт с AI-видимостью из коробки. Markdown → JSON-LD → деплой за 2 минуты."
-  : "Static site with AI visibility out of the box. Markdown → JSON-LD → deploy in 2 minutes.";
+const siteName = process.env.VITE_SITE_NAME || (isRu ? "Мой Сайт" : "My Site");
+const siteDescription = process.env.VITE_SITE_DESCRIPTION || (isRu
+  ? "Статический сайт. Markdown в JSON-LD и деплой."
+  : "Static site. Markdown to JSON-LD and deploy.");
 const rssLanguage = isRu ? "ru" : "en";
 
 function esc(value) {
@@ -43,8 +47,8 @@ const items = articles
     const pubDate = toRfc822(a.frontmatter.date);
     if (!pubDate) return null;
 
-    const description = esc(a.frontmatter.description);
-    const title = esc(a.frontmatter.title);
+    const description = esc(a.frontmatter.description || "");
+    const title = esc(a.frontmatter.title || "");
     const guid = link;
     const category = a.frontmatter.category ? `<category>${esc(a.frontmatter.category)}</category>` : "";
 
@@ -54,7 +58,7 @@ const items = articles
       <guid isPermaLink="true">${guid}</guid>
       <description><![CDATA[${description}]]></description>
       <pubDate>${pubDate}</pubDate>
-      <author>${esc(a.frontmatter.author)}</author>
+      <author>${esc(a.frontmatter.author || "")}</author>
       ${category}
     </item>`;
   })
@@ -75,6 +79,11 @@ ${items.join("\n")}
 `;
 
 const outputDir = join(process.cwd(), "dist");
-writeFileSync(join(outputDir, "rss.xml"), rss, "utf8");
+try {
+  writeFileSync(join(outputDir, "rss.xml"), rss, "utf8");
+} catch (e) {
+  console.error(`Failed to write RSS feed: ${e.message}`);
+  process.exit(1);
+}
 
 console.log(`RSS feed generated with ${items.length} item(s).`);

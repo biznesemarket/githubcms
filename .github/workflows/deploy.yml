@@ -1,83 +1,215 @@
-name: Deploy Free
+name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, juniper-fibre]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run validation/build only and skip rsync"
+        required: true
+        type: boolean
+        default: true
+      confirm_deploy:
+        description: "Type DEPLOY to allow rsync when dry_run is false"
+        required: true
+        type: string
+        default: "DRY_RUN"
 
 permissions:
   contents: read
 
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
-  build:
-    name: Build Free (RU + EN)
+  validate-build:
+    name: Validate and build static site
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      VITE_EDITION: free
+      DEPLOY_CONFIRM: ${{ inputs.confirm_deploy || 'DEPLOY' }}
+      DEPLOY_DRY_RUN: ${{ inputs.dry_run || false }}
+      DEPLOY_VPS_ENABLED: ${{ vars.DEPLOY_VPS_ENABLED }}
+      VITE_SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL || 'https://example.com' }}
+      VITE_EDITION: pro
+
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
         with:
           node-version: "20"
           cache: "npm"
-      - run: npm ci
-      - name: Build RU
+
+      - name: Validate deploy environment
+        run: npm run validate:deploy-env -- --mode build
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate content
+        run: npm run validate:content
+
+      - name: Audit production dependencies
+        # Dev dependencies (build plugins) also need periodic audit — consider `npm audit` weekly.
+        run: npm audit --omit=dev
+
+      - name: Build static site (RU)
         env:
-          VITE_LOCALE: ru
-          VITE_EDITION: free
+          VITE_EDITION: pro
+          VITE_SITE_URL_RU: ${{ vars.VITE_SITE_URL_RU || secrets.VITE_SITE_URL_RU || 'https://githubcms.ru' }}
+        run: node scripts/build-locale.mjs ru
+
+      - name: Build static site (EN)
+        env:
+          VITE_EDITION: pro
+          VITE_SITE_URL_EN: ${{ vars.VITE_SITE_URL_EN || secrets.VITE_SITE_URL_EN || 'https://githubcms.com' }}
+        run: node scripts/build-locale.mjs en
+
+      - name: Validate SEO files (RU)
+        env:
+          VITE_EDITION: pro
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL_RU || 'https://githubcms.ru' }}
-        run: npm run build
-      - run: mv dist dist-ru
-      - name: Build EN
-        env:
-          VITE_LOCALE: en
-          VITE_EDITION: free
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL_EN || 'https://githubcms.com' }}
-        run: npm run build
-      - run: mv dist dist-en
-      - uses: actions/upload-artifact@v5
+        run: npm run validate:seo-files -- --dir dist-ru
+
+      - name: Check build output for forbidden secret markers
+        run: npm run check:dist-secrets -- --dir dist-ru && npm run check:dist-secrets -- --dir dist-en
+
+      - name: Upload dist artifact (RU)
+        uses: actions/upload-artifact@v5
         with:
           name: dist-ru
           path: dist-ru/
-          retention-days: 7
-      - uses: actions/upload-artifact@v5
+          retention-days: 14
+
+      - name: Upload dist artifact (EN)
+        uses: actions/upload-artifact@v5
         with:
           name: dist-en
           path: dist-en/
-          retention-days: 7
+          retention-days: 14
+
+      - name: Dry-run summary
+        if: ${{ inputs.dry_run == true }}
+        shell: bash
+        run: |
+          {
+            echo "## Deploy dry-run completed"
+            echo ""
+            echo "- Validation, audit and static build passed."
+            echo "- dist-production artifact was uploaded."
+            echo "- rsync and health check were skipped."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
-    name: Deploy to VPS
+    name: Deploy dist to VPS
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: build
-    if: ${{ vars.DEPLOY_VPS_ENABLED == 'true' }}
-    environment: production
+    needs: validate-build
+    # ⚠️ GATE: deploy only on manual workflow_dispatch with explicit confirmation.
+    # On push events, inputs.* are empty strings → condition evaluates false.
+    # DO NOT add a hardcoded default to inputs.confirm_deploy — that would deploy on every push.
+    if: ${{ inputs.dry_run == false && inputs.confirm_deploy == 'DEPLOY' && vars.DEPLOY_VPS_ENABLED == 'true' }}
+    environment:
+      name: production
+
     steps:
-      - uses: actions/download-artifact@v5
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Validate deploy environment
+        env:
+          DEPLOY_CONFIRM: ${{ inputs.confirm_deploy }}
+          DEPLOY_DRY_RUN: ${{ inputs.dry_run }}
+          DEPLOY_VPS_ENABLED: ${{ vars.DEPLOY_VPS_ENABLED }}
+          SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL }}
+          VPS_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER || vars.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/github-cms/current' }}
+        run: npm run validate:deploy-env -- --mode deploy
+
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v5
         with:
           path: dist-artifacts/
+
       - name: Configure SSH
         shell: bash
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_PORT: ${{ vars.VPS_PORT || '22' }}
         run: |
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          # ⚠️ SECURITY: ssh-keyscan is TOFU (trust-on-first-use).
+          # For production, pre-configure known_hosts with the expected host key fingerprint.
           ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
-      - name: Rsync to VPS
+
+      - name: Ensure VPS directories exist
         shell: bash
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER || vars.VPS_USER }}
           VPS_PORT: ${{ vars.VPS_PORT || '22' }}
-          DEPLOY_PATH_RU: ${{ vars.DEPLOY_PATH_RU_FREE || vars.DEPLOY_PATH_RU }}
-          DEPLOY_PATH_EN: ${{ vars.DEPLOY_PATH_EN_FREE || vars.DEPLOY_PATH_EN }}
+          DEPLOY_PATH_RU: ${{ vars.DEPLOY_PATH_RU || '' }}
+          DEPLOY_PATH_EN: ${{ vars.DEPLOY_PATH_EN || '' }}
         run: |
           set -euo pipefail
-          rsync -az --no-times --no-perms --delete -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-ru/ "$VPS_USER@$VPS_HOST:${DEPLOY_PATH_RU:-/var/www/github-cms-free/ru}"
-          rsync -az --no-times --no-perms --delete -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-en/ "$VPS_USER@$VPS_HOST:${DEPLOY_PATH_EN:-/var/www/github-cms-free/en}"
+          for path in "$DEPLOY_PATH_RU" "$DEPLOY_PATH_EN"; do
+            if [ -n "$path" ]; then
+              ssh -i ~/.ssh/deploy_key -p "$VPS_PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new "$VPS_USER@$VPS_HOST" "mkdir -p $path" || true
+            fi
+          done
+
+      - name: Deploy to VPS
+        shell: bash
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER || vars.VPS_USER }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/github-cms/current' }}
+          DEPLOY_PATH_RU: ${{ vars.DEPLOY_PATH_RU || '' }}
+          DEPLOY_PATH_EN: ${{ vars.DEPLOY_PATH_EN || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "$DEPLOY_PATH_RU" ] && [ -n "$DEPLOY_PATH_EN" ]; then
+            echo "Dual-domain deploy: RU → $DEPLOY_PATH_RU, EN → $DEPLOY_PATH_EN"
+            rsync -az --no-perms --delete --ignore-times -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-ru/ "$VPS_USER@$VPS_HOST:$DEPLOY_PATH_RU"
+            rsync -az --no-perms --delete --ignore-times -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-en/ "$VPS_USER@$VPS_HOST:$DEPLOY_PATH_EN"
+          else
+            echo "Single deploy: → $DEPLOY_PATH"
+            rsync -az --no-perms --delete --ignore-times -e "ssh -i ~/.ssh/deploy_key -p $VPS_PORT -o IdentitiesOnly=yes" dist-artifacts/dist-ru/ "$VPS_USER@$VPS_HOST:$DEPLOY_PATH"
+          fi
+
+
+
+
+      - name: HTTPS health check
+        shell: bash
+        env:
+          SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL || 'https://githubcms.com' }}
+          SITE_URL_RU: ${{ vars.VITE_SITE_URL_RU || '' }}
+        run: |
+          set -euo pipefail
+          # -k acceptable for first-deploy health check (cert may not be provisioned yet);
+          # remove -k once certbot has been run at least once.
+          if [ -n "$SITE_URL_RU" ]; then
+            curl -k --fail --silent --show-error --max-time 15 "$SITE_URL_RU/" > /dev/null
+          fi
+          curl -k --fail --silent --show-error --max-time 15 "$SITE_URL/" > /dev/null

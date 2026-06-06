@@ -30,16 +30,18 @@ console.log("=== Stage 3: Security Tests ===\n");
 
 console.log("XSS prevention in meta tags:");
 
-const htmlFiles = collectHtmlFiles(distDir).slice(0, 5);
+// 2.3 Increased coverage from 5 to 30 random HTML files
+const allHtmlFiles = collectHtmlFiles(distDir);
+const htmlFiles = allHtmlFiles.sort(() => Math.random() - 0.5).slice(0, 30);
 
 for (const file of htmlFiles) {
   const content = readFileSync(file, "utf8");
   const route = file.replace(distDir, "").replace(/\\/g, "/").replace(/\/index\.html$/, "/");
 
   test(`${route} no <script> outside JSON-LD`, () => {
-    // Count script tags: only JSON-LD scripts allowed
+    // 1.4 Count script tags: only JSON-LD scripts and module scripts allowed
     const scripts = content.match(/<script[^>]*>/g) || [];
-    const ldScripts = content.match(/application\/ld\+json/g) || [];
+    const ldScripts = content.match(/<script\s+type="application\/ld\+json"[^>]*>/g) || [];
     const moduleScripts = content.match(/type="module"/g) || [];
     assert.strictEqual(scripts.length, ldScripts.length + moduleScripts.length,
       `Found ${scripts.length} scripts, expected ${ldScripts.length + moduleScripts.length}`);
@@ -86,7 +88,7 @@ console.log("\nCSP and security headers:");
 
 const indexContent = readFileSync(join(distDir, "index.html"), "utf8");
 
-test("meta viewport disables user scaling", () => {
+test("meta viewport present for responsive design", () => {
   assert.match(indexContent, /viewport/);
 });
 

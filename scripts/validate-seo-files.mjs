@@ -4,7 +4,12 @@ import matter from "gray-matter";
 
 const args = process.argv.slice(2);
 const dirIndex = args.indexOf("--dir");
-const outputDir = path.resolve(dirIndex === -1 ? "dist" : args[dirIndex + 1]);
+const rawDir = dirIndex === -1 ? "dist" : args[dirIndex + 1];
+if (!rawDir || rawDir.startsWith("--")) {
+  console.error("Error: --dir requires a directory path argument.");
+  process.exit(1);
+}
+const outputDir = path.resolve(rawDir);
 const locale = process.env.VITE_LOCALE || "ru";
 const edition = process.env.VITE_EDITION || "free";
 const isPro = edition === "pro";
@@ -110,6 +115,7 @@ function validateHealthz(healthz) {
 }
 
 function readArticleRoutes() {
+  if (!existsSync(contentDir)) return [];
   return readdirSync(contentDir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => {
@@ -231,19 +237,27 @@ const expectedRoutes = [
   ...readCategoryRoutes(),
   ...readTagRoutes(),
   ...readPaginationRoutes(),
-  ...(isPro ? [
-  // Shop routes
-  { path: "/shop/" },
-  ...["shop-section-1","shop-section-2","shop-section-3","shop-section-4","shop-section-5"].flatMap(s => [{ path: `/shop/${s}/` }]),
-  { path: "/shop/shop-section-1/galaxy-s25-ultra/" },
-  { path: "/shop/shop-section-1/macbook-air-m4/" },
-  { path: "/shop/shop-section-1/ipad-pro-m4/" },
-  { path: "/shop/shop-section-1/airpods-pro-3/" },
-  { path: "/shop/shop-section-1/watch-ultra-2/" },
-  { path: "/shop/shop-section-1/power-bank-20000/" },
-  { path: "/payment/success/" },
-  ] : []),
+  ...(isPro ? readShopRoutes() : []),
 ];
+
+function readShopRoutes() {
+  const routes = [{ path: "/shop/" }];
+  const shopDir = path.join(process.cwd(), "content", locale, "shop");
+  if (!existsSync(shopDir)) return routes;
+  for (const entry of readdirSync(shopDir)) {
+    if (entry.startsWith(".")) continue;
+    const sectionDir = path.join(shopDir, entry);
+    if (!existsSync(sectionDir)) continue;
+    const stat = readdirSync(sectionDir, { withFileTypes: true })[0];
+    if (!stat?.isDirectory()) {
+      const slug = entry.replace(/\.md$/, "");
+      routes.push({ path: `/shop/${slug}/` });
+    } else {
+      routes.push({ path: `/shop/${entry}/` });
+    }
+  }
+  return routes;
+}
 
 const robots = readTextFile(path.join(outputDir, "robots.txt"));
 const sitemap = readTextFile(path.join(outputDir, "sitemap.xml"));
