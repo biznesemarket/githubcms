@@ -7,17 +7,45 @@ export const siteTree = {
       "title": "Главная",
       "titleRu": "Главная",
       "titleEn": "Home",
-      "dropdown": false,
+      "dropdown": true,
       "pages": [
         {
           "slug": "home-variant-1",
-          "title": "[Название компании или продукта — до 70 символов]",
-          "description": "[Описание страницы — до 160 символов]",
+          "title": "GitHub CMS — статический сайт с AI-видимостью из коробки",
+          "description": "Храните контент в Markdown на GitHub — получайте оптимизированный сайт с JSON-LD, sitemap, Open Graph и скоростью менее 200 мс.",
           "isIndex": true,
           "path": "content/ru/home/index.md"
+        },
+        {
+          "slug": "home-variant-2",
+          "title": "Статический сайт с AI-видимостью: 47% покупателей ищут через ChatGPT",
+          "description": "GitHub CMS генерирует JSON-LD, sitemap и OG-теги автоматически — без баз данных и ежемесячных платежей. TTFB ≤200ms.",
+          "isIndex": false,
+          "path": "content/ru/home/home-2.md"
+        },
+        {
+          "slug": "home-variant-3",
+          "title": "Увеличьте AI-видимость на 300% с GitHub CMS без баз данных",
+          "description": "Статический сайт-генератор на Vue 3 + Vite SSG. TTFB ≤200ms, 10+ типов Schema.org при каждом git push.",
+          "isIndex": false,
+          "path": "content/ru/home/home-3.md"
+        },
+        {
+          "slug": "home-variant-4",
+          "title": "Получите 100% AI-видимость для статического сайта за 2 минуты",
+          "description": "GitHub CMS автоматически преобразует Markdown в валидный JSON-LD и быстрый HTML через Vite SSG.",
+          "isIndex": false,
+          "path": "content/ru/home/home-4.md"
+        },
+        {
+          "slug": "home-variant-5",
+          "title": "Статический сайт-генератор с автоматическим JSON-LD за 2 минуты",
+          "description": "Vite SSG преобразует Markdown в чистый HTML с JSON-LD, повышая AI-цитирование на 300%.",
+          "isIndex": false,
+          "path": "content/ru/home/home-5.md"
         }
       ],
-      "component": "PageView"
+      "component": null
     },
     {
       "id": "about",
@@ -25,32 +53,247 @@ export const siteTree = {
       "title": "О компании",
       "titleRu": "О компании",
       "titleEn": "About",
-      "dropdown": false,
+      "dropdown": true,
       "pages": [
         {
           "slug": "about",
-          "title": "О проекте — GitHub CMS Free",
-          "description": "Открытая платформа для создания статических сайтов на Markdown и Vue 3. Узнайте нашу миссию, принципы и почему мы отказались от баз данных.",
+          "title": "О компании GitHub CMS — open-source платформа для AI-видимости",
+          "description": "GitHub CMS — статический сайт-генератор с 17 Schema.org. TTFB ≤200ms, 0 БД. ООО «ФОНИИ», ИНН 7720943604.",
           "isIndex": true,
           "path": "content/ru/about/index.md"
+        },
+        {
+          "slug": "about-careers",
+          "title": "Вакансии и карьера GitHub CMS — присоединяйтесь к open-source команде",
+          "description": "Вакансии GitHub CMS: GEO-специалист, Vue 3 разработчик, DevOps. Удалённая работа, гибкий график. ООО «ФОНИИ», Москва.",
+          "isIndex": false,
+          "path": "content/ru/about/careers.md"
+        },
+        {
+          "slug": "about-certificates",
+          "title": "Сертификаты и реквизиты GitHub CMS — ООО «ФОНИИ»",
+          "description": "Реквизиты ООО «ФОНИИ»: ИНН 7720943604, КПП 772001001. Лицензия MIT. Соответствие GDPR.",
+          "isIndex": false,
+          "path": "content/ru/about/certificates.md"
+        },
+        {
+          "slug": "about-guide",
+          "title": "Руководство и команда GitHub CMS — 4 специалиста, 37+ лет опыта",
+          "description": "Команда GitHub CMS: CEO, CTO, GEO-директор, DevOps. ООО «ФОНИИ», Москва. Vue 3, TypeScript, Schema.org, CI/CD.",
+          "isIndex": false,
+          "path": "content/ru/about/guide.md"
+        },
+        {
+          "slug": "about-history",
+          "title": "История GitHub CMS — от основания до 110 страниц в sitemap",
+          "description": "История GitHub CMS: 2025 основание (ООО «ФОНИИ»), 2026 Schema Engine, многоязычность. 110 страниц, 17 Schema.org.",
+          "isIndex": false,
+          "path": "content/ru/about/history.md"
+        },
+        {
+          "slug": "about-mission",
+          "title": "Миссия и ценности GitHub CMS — AI-видимость для каждого разработчика",
+          "description": "Миссия: открытый инструмент для AI-видимости. Ценности: открытость, скорость ≤200ms, AI-first, надёжность (0 БД), ESG.",
+          "isIndex": false,
+          "path": "content/ru/about/mission.md"
+        },
+        {
+          "slug": "about-partners",
+          "title": "Партнёрская программа GitHub CMS — станьте партнёром",
+          "description": "Партнёрство GitHub CMS: дилеры, интеграторы, технологические партнёры. MIT лицензия. До 300 000 ₽ с проекта.",
+          "isIndex": false,
+          "path": "content/ru/about/partners.md"
+        },
+        {
+          "slug": "about-press",
+          "title": "Пресс-центр GitHub CMS — новости, релизы, упоминания",
+          "description": "Новости GitHub CMS: Schema Markup Engine, многоязычность, демо-магазин. Контакты пресс-службы: info@fonai.ru.",
+          "isIndex": false,
+          "path": "content/ru/about/press.md"
+        },
+        {
+          "slug": "about-reviews",
+          "title": "Отзывы и благодарственные письма — GitHub CMS",
+          "description": "Отзывы разработчиков о GitHub CMS: рост AI-цитируемости 30-45%, TTFB ≤200ms, экономия $200/мес. 4.8★.",
+          "isIndex": false,
+          "path": "content/ru/about/reviews.md"
         }
       ],
       "component": null
     },
     {
-      "id": "service",
-      "path": "/service/",
-      "title": "Наш Сервис",
-      "titleRu": "Наш Сервис",
-      "titleEn": "Our Service",
-      "dropdown": false,
+      "id": "section-geo",
+      "path": "/section-geo/",
+      "title": "GEO / AI-видимость",
+      "titleRu": "GEO / AI-видимость",
+      "titleEn": "GEO / AI Visibility",
+      "dropdown": true,
       "pages": [
         {
-          "slug": "service",
-          "title": "[Название продукта или сервиса — до 70 символов]",
-          "description": "[Описание продукта — до 160 символов]",
+          "slug": "section-geo",
+          "title": "GEO / AI-видимость — руководства и стратегии",
+          "description": "Generative Engine Optimization: как сделать сайт видимым для ChatGPT, Perplexity и AI-поиска. Schema.org, JSON-LD, E-E-A-T, Featured Snippets.",
           "isIndex": true,
-          "path": "content/ru/service/index.md"
+          "path": "content/ru/section-geo/index.md"
+        },
+        {
+          "slug": "e-e-a-t-signaly",
+          "title": "E-E-A-T сигналы — как AI-поисковики проверяют авторитетность сайта",
+          "description": "Experience, Expertise, Authoritativeness, Trustworthiness. YAML Frontmatter → JSON-LD Person. Цитирование на 40-60% выше.",
+          "isIndex": false,
+          "path": "content/ru/section-geo/e-e-a-t-signaly.md"
+        },
+        {
+          "slug": "featured-snippets",
+          "title": "Featured Snippets — прямые ответы в ChatGPT и Google AI Overviews",
+          "description": "Структура: вопрос → прямой ответ → факты. @block: answer-first для автоматической разметки.",
+          "isIndex": false,
+          "path": "content/ru/section-geo/featured-snippets.md"
+        },
+        {
+          "slug": "geo-rukovodstvo",
+          "title": "GEO-руководство — как статические сайты получают AI-видимость",
+          "description": "Полное руководство по Generative Engine Optimization: JSON-LD, E-E-A-T, Featured Snippets. Статические сайты цитируются AI на 30-45% чаще.",
+          "isIndex": false,
+          "path": "content/ru/section-geo/geo-rukovodstvo.md"
+        },
+        {
+          "slug": "json-ld-gajd",
+          "title": "JSON-LD микроразметка — полный гайд по Schema.org для AI-видимости",
+          "description": "10 типов Schema.org генерируются автоматически при сборке. JSON-LD повышает цитирование в ChatGPT и Perplexity на 30-45%.",
+          "isIndex": false,
+          "path": "content/ru/section-geo/json-ld-gajd.md"
+        },
+        {
+          "slug": "seo-vs-geo",
+          "title": "SEO vs GEO — почему классическое SEO теряет аудиторию в AI-эпоху",
+          "description": "47% B2B-аудитории в AI-поиске. Таблица: трафик, стоимость лида, скорость, окупаемость. GitHub CMS реализует оба подхода.",
+          "isIndex": false,
+          "path": "content/ru/section-geo/seo-vs-geo.md"
+        }
+      ],
+      "component": null
+    },
+    {
+      "id": "section-devops",
+      "path": "/section-devops/",
+      "title": "DevOps / Деплой",
+      "titleRu": "DevOps / Деплой",
+      "titleEn": "DevOps / Deploy",
+      "dropdown": true,
+      "pages": [
+        {
+          "slug": "section-devops",
+          "title": "DevOps / Деплой — настройка сервера и CI/CD",
+          "description": "DevOps для статических сайтов: VPS, nginx, SSL, GitHub Actions, мониторинг. Деплой за 2 минуты с нулевым downtime.",
+          "isIndex": true,
+          "path": "content/ru/section-devops/index.md"
+        },
+        {
+          "slug": "bezopasnost",
+          "title": "Безопасность статических сайтов — 98× меньше атак, чем WordPress",
+          "description": "0 SQL-инъекций, CSP, DDoS-защита через CDN, HSTS. Сканирование dist/ на секреты перед деплоем.",
+          "isIndex": false,
+          "path": "content/ru/section-devops/bezopasnost.md"
+        },
+        {
+          "slug": "deploj-obzor",
+          "title": "Деплой статического сайта — от git push до production за 2 минуты",
+          "description": "Vite SSG → nginx → Let's Encrypt → GitHub Actions → rsync. 368 тестов, 0 downtime, TTFB ≤200ms.",
+          "isIndex": false,
+          "path": "content/ru/section-devops/deploj-obzor.md"
+        },
+        {
+          "slug": "github-actions",
+          "title": "GitHub Actions CI/CD — автоматический деплой с 368 тестами",
+          "description": "workflow_dispatch, rsync, атомарный symlink, health-check. 10 категорий тестов при каждом push.",
+          "isIndex": false,
+          "path": "content/ru/section-devops/github-actions.md"
+        },
+        {
+          "slug": "monitoring",
+          "title": "Мониторинг статического сайта — health-check, sitemap, JSON-LD",
+          "description": "Health-check endpoint, валидация sitemap/JSON-LD, Search Console, оповещения в Telegram.",
+          "isIndex": false,
+          "path": "content/ru/section-devops/monitoring.md"
+        },
+        {
+          "slug": "vps-i-nginx",
+          "title": "VPS и nginx для статического сайта — выбор, настройка, оптимизация",
+          "description": "Beget/Hetzner/DigitalOcean, gzip/brotli, кеширование 30d, security headers, TTFB ≤50ms.",
+          "isIndex": false,
+          "path": "content/ru/section-devops/vps-i-nginx.md"
+        }
+      ],
+      "component": null
+    },
+    {
+      "id": "section-content",
+      "path": "/section-content/",
+      "title": "Контент / Markdown",
+      "titleRu": "Контент / Markdown",
+      "titleEn": "Content / Markdown",
+      "dropdown": true,
+      "pages": [
+        {
+          "slug": "section-content",
+          "title": "Контент / Markdown — создание и управление",
+          "description": "Контент в GitHub CMS: Markdown, YAML frontmatter, AI-промпты, миграция с WordPress.",
+          "isIndex": true,
+          "path": "content/ru/section-content/index.md"
+        },
+        {
+          "slug": "ai-kontent",
+          "title": "AI-контент — 7 этапов и 24-блочный GEO-промпт для статей 180KB+",
+          "description": "Методология: анализ → исследование → дебат агентов → структура → написание → проверка → вывод.",
+          "isIndex": false,
+          "path": "content/ru/section-content/ai-kontent.md"
+        },
+        {
+          "slug": "markdown-obzor",
+          "title": "Markdown как основа контент-стратегии — без мусорных тегов",
+          "description": "Скорость написания +40%, версионирование через Git, чистый HTML для AI-краулеров.",
+          "isIndex": false,
+          "path": "content/ru/section-content/markdown-obzor.md"
+        },
+        {
+          "slug": "migracija-s-wordpress",
+          "title": "Миграция с WordPress на GitHub CMS — пошаговый гайд и кейс",
+          "description": "Экспорт Markdown, сохранение SEO, 301 редиректы. Кейс: 57 страниц за 8 недель, экономия $260-1100/год.",
+          "isIndex": false,
+          "path": "content/ru/section-content/migracija-s-wordpress.md"
+        },
+        {
+          "slug": "prompt-shablony",
+          "title": "Система промпт-шаблонов — 45+ шаблонов для AI-генерации страниц",
+          "description": "Заполните {INPUT} и {KEYWORDS}, отправьте в ChatGPT — получите готовую страницу за 2 минуты.",
+          "isIndex": false,
+          "path": "content/ru/section-content/prompt-shablony.md"
+        },
+        {
+          "slug": "yaml-frontmatter",
+          "title": "YAML Frontmatter — полный справочник полей GitHub CMS",
+          "description": "title, description, slug, author, category, tags, schema_type, geo, cover_image. Примеры, влияние на JSON-LD.",
+          "isIndex": false,
+          "path": "content/ru/section-content/yaml-frontmatter.md"
+        }
+      ],
+      "component": null
+    },
+    {
+      "id": "shop",
+      "path": "/shop/",
+      "title": "Магазин",
+      "titleRu": "Магазин",
+      "titleEn": "Shop",
+      "dropdown": true,
+      "pages": [
+        {
+          "slug": "shop",
+          "title": "Магазин",
+          "description": "Демо-магазин — 5 категорий, 30 товаров",
+          "isIndex": true,
+          "path": "content/ru/shop/index.md"
         }
       ],
       "component": null
@@ -64,46 +307,81 @@ export const siteTree = {
       "dropdown": false,
       "pages": [
         {
-          "slug": "demo-free-article",
-          "title": "Демо-статья Free",
-          "description": "Тестовая статья для демонстрации возможностей Free-версии GitHub CMS",
+          "slug": "demo-github-cms",
+          "title": "Demo GitHub CMS Article",
+          "description": "A minimal article that proves the GitHub CMS content contract.",
           "isIndex": false,
-          "path": "content/ru/blog/2026-05-20-demo-free.md"
+          "path": "content/ru/blog/2026-05-03-demo-article.md"
         },
         {
-          "slug": "free-vs-pro",
-          "title": "Free vs Pro: какую версию выбрать — DEMO FREE",
-          "description": "Сравнение Free и Pro версий GitHub CMS. Когда хватает бесплатной, когда нужна Pro. DEMO FREE.",
+          "slug": "frontmatter-kontrakt",
+          "title": "Frontmatter контракт GitHub CMS: полное руководство",
+          "description": "Канонические поля YAML frontmatter для статей GitHub CMS: обязательные, опциональные, legacy-алиасы и правила валидации.",
           "isIndex": false,
-          "path": "content/ru/blog/2026-05-21-free-vs-pro.md"
+          "path": "content/ru/blog/2026-05-05-frontmatter-contract.md"
         },
         {
-          "slug": "markdown-guide-free",
-          "title": "Markdown-разметка: полное руководство — DEMO FREE",
-          "description": "Синтаксис Markdown, блоки @block, frontmatter. Всё что нужно для контента в GitHub CMS Free. DEMO FREE.",
+          "slug": "vite-ssg-vue",
+          "title": "Vite SSG: статическая генерация для Vue 3",
+          "description": "Почему Vite + SSG — лучший выбор для контентных сайтов: мгновенная сборка, автоматическая код-сплиттинг и идеальный Lighthouse score.",
           "isIndex": false,
-          "path": "content/ru/blog/2026-05-21-markdown-guide-free.md"
+          "path": "content/ru/blog/2026-05-06-vite-ssg-vue.md"
         },
         {
-          "slug": "quick-start-free",
-          "title": "Быстрый старт с GitHub CMS Free — DEMO FREE",
-          "description": "Как за 5 минут развернуть сайт на GitHub CMS Free. От клонирования до публикации. DEMO FREE.",
+          "slug": "github-cms-hosting",
+          "title": "GitHub CMS: хостинг сайта через GitHub репозиторий",
+          "description": "Как развернуть полноценный статический сайт используя GitHub как CMS — без баз данных, без бэкенда, без ежемесячной оплаты за хостинг.",
           "isIndex": false,
-          "path": "content/ru/blog/2026-05-21-quick-start-free.md"
+          "path": "content/ru/blog/2026-05-07-github-cms-hosting.md"
         },
         {
-          "slug": "seo-static-sites-free",
-          "title": "SEO для статических сайтов — DEMO FREE",
-          "description": "JSON-LD, Open Graph, meta-теги, sitemap. SEO-возможности GitHub CMS Free. DEMO FREE.",
+          "slug": "deploy-vps-nginx-ssl",
+          "title": "Деплой GitHub CMS на VPS: nginx, SSL и GitHub Actions",
+          "description": "Деплой GitHub CMS на VPS: nginx, SSL и GitHub Actions. Пошаговое руководство по развёртыванию статического сайта.",
           "isIndex": false,
-          "path": "content/ru/blog/2026-05-21-seo-static-sites-free.md"
+          "path": "content/ru/blog/2026-05-08-deploy-vps-nginx.md"
         },
         {
-          "slug": "vps-nginx-deploy-free",
-          "title": "VPS и nginx: деплой за 5 минут — DEMO FREE",
-          "description": "Настройка сервера, nginx, HTTPS для GitHub CMS Free. Пошаговое руководство. DEMO FREE.",
+          "slug": "markdown-sintaksis",
+          "title": "Markdown в GitHub CMS: полный синтаксис и возможности",
+          "description": "Всё что можно делать в Markdown-файлах GitHub CMS: frontmatter, блоки, HTML, изображения PixInLink, таблицы и примеры кода.",
           "isIndex": false,
-          "path": "content/ru/blog/2026-05-21-vps-nginx-deploy-free.md"
+          "path": "content/ru/blog/2026-05-08-markdown-syntax.md"
+        },
+        {
+          "slug": "pixinlink-generatsiya",
+          "title": "PixInLink: генерация изображений для статей без дизайнера",
+          "description": "Как использовать PixInLink для создания уникальных изображений к статьям через URL: размеры, цвета, промпты, стили и кеширование через CDN.",
+          "isIndex": false,
+          "path": "content/ru/blog/2026-05-08-pixinlink-images.md"
+        },
+        {
+          "slug": "seo-staticheskih-sajtov",
+          "title": "SEO для статических сайтов: sitemap, meta-теги и JSON-LD",
+          "description": "Полное руководство по поисковой оптимизации статических сайтов: sitemap.xml, robots.txt, Open Graph, Twitter Cards и структурированные данные JSON-LD.",
+          "isIndex": false,
+          "path": "content/ru/blog/2026-05-08-seo-static-sites.md"
+        },
+        {
+          "slug": "bezopasnost-staticheskih-sajtov",
+          "title": "Безопасность статических сайтов: CSP, HTTPS и защита секретов",
+          "description": "Полное руководство по безопасности статических сайтов: Content Security Policy, HTTPS, защита секретов и валидация контента.",
+          "isIndex": false,
+          "path": "content/ru/blog/2026-05-08-static-site-security.md"
+        },
+        {
+          "slug": "migratsiya-s-wordpress",
+          "title": "Миграция с WordPress на GitHub CMS: пошаговое руководство",
+          "description": "Как перенести сайт с WordPress на статический GitHub CMS: экспорт контента, конвертация в Markdown, настройка редиректов и сохранение SEO.",
+          "isIndex": false,
+          "path": "content/ru/blog/2026-05-08-wordpress-migration.md"
+        },
+        {
+          "slug": "github-cms-vs-wordpress",
+          "title": "GitHub CMS vs WordPress: почему статика выигрывает для AI-видимости",
+          "description": "Статические сайты загружаются в 4-6 раз быстрее WordPress, цитируются AI на 30-45% чаще и стоят в 10 раз дешевле.",
+          "isIndex": false,
+          "path": "content/ru/blog/2026-05-09-github-cms-vs-wordpress.md"
         }
       ],
       "component": null
@@ -118,10 +396,38 @@ export const siteTree = {
       "pages": [
         {
           "slug": "contact",
-          "title": "Контакты — [Название компании или продукта — до 70 символов]",
-          "description": "[Описание страницы — до 160 символов]",
+          "title": "Контакты GitHub CMS — свяжитесь с командой разработки",
+          "description": "Контакты GitHub CMS: email info@fonai.ru, телефон +7 (495) 324-30-88, Telegram @githubcrm. ООО «ФОНИИ», Москва, ИНН 7720943604.",
           "isIndex": true,
           "path": "content/ru/contact/index.md"
+        }
+      ],
+      "component": null
+    },
+    {
+      "id": "templates",
+      "path": "/templates/",
+      "title": "Шаблоны",
+      "titleRu": "Шаблоны",
+      "titleEn": "Templates",
+      "dropdown": false,
+      "pages": [],
+      "component": null
+    },
+    {
+      "id": "privacy",
+      "path": "/privacy/",
+      "title": "Политика конфиденциальности — GitHub CMS | ООО «ФОНИИ»",
+      "titleRu": "Политика конфиденциальности — GitHub CMS | ООО «ФОНИИ»",
+      "titleEn": "Privacy Policy — GitHub CMS | FONAI LTD",
+      "dropdown": true,
+      "pages": [
+        {
+          "slug": "privacy",
+          "title": "Политика конфиденциальности — GitHub CMS | ООО «ФОНИИ»",
+          "description": "Политика конфиденциальности ООО «ФОНИИ». Правила обработки персональных данных, конфиденциальная информация, обязательства по 152-ФЗ.",
+          "isIndex": true,
+          "path": "content/ru/privacy/index.md"
         }
       ],
       "component": null

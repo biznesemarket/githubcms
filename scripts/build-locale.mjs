@@ -11,12 +11,12 @@ if (!["ru", "en"].includes(locale)) {
 process.env.VITE_LOCALE = locale;
 process.env.VITE_EDITION = process.env.VITE_EDITION || "pro";
 
-// Set site URL based on locale
+// Set site URL based on locale — must come from env (no real-domain defaults).
 if (locale === "ru") {
-  process.env.VITE_SITE_URL = process.env.VITE_SITE_URL_RU || "https://githubcms.ru";
+  process.env.VITE_SITE_URL = process.env.VITE_SITE_URL_RU || process.env.VITE_SITE_URL || "https://example.ru";
   process.env.OUT_DIR = process.env.OUT_DIR || "dist-ru";
 } else {
-  process.env.VITE_SITE_URL = process.env.VITE_SITE_URL_EN || "https://githubcms.com";
+  process.env.VITE_SITE_URL = process.env.VITE_SITE_URL_EN || process.env.VITE_SITE_URL || "https://example.com";
   process.env.OUT_DIR = process.env.OUT_DIR || "dist-en";
 }
 
@@ -73,6 +73,13 @@ try {
   });
   // Move dist to locale-specific directory
   moveDist("dist", outDir);
+  // Copy PHP API proxy into dist
+  const apiSrc = resolve(projectRoot, "public/api");
+  const apiDest = resolve(outDir, "api");
+  if (existsSync(apiSrc)) {
+    copyTree(apiSrc, apiDest);
+    console.log(`Copied public/api → ${outDir}/api`);
+  }
   console.log(`Build success: ${locale} → ${outDir}`);
 } catch (error) {
   console.error(`Build FAILED for locale: ${locale}`);

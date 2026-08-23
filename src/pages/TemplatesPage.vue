@@ -28,9 +28,10 @@ useSeo(() => ({
 }))
 
 function buyTemplate(tpl: TemplateMeta) {
-  if (!siteConfig.tinkoffTerminalKey) { alert(t.templates.paymentNotReady); return }
+  const tk = (window as any).TINKOFF_TERMINAL_KEY || siteConfig.tinkoffTerminalKey;
+  if (!tk) { alert(t.templates.paymentNotReady); return }
   loadTinkoffScript().then(() => {
-    openPayment({ terminalKey: siteConfig.tinkoffTerminalKey, amount: 350000, orderId: `tpl-${tpl.slug}-${Date.now()}`, description: `Template: ${tpl.name}` })
+    openPayment({ terminalKey: tk, amount: 350000, orderId: `tpl-${tpl.slug}-${Date.now()}`, description: `Template: ${tpl.name}` })
   }).catch(() => { alert(t.templates.paymentUnavailable) })
 }
 

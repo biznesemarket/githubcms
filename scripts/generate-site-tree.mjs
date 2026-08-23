@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import yaml from "js-yaml";
 
@@ -16,6 +16,29 @@ function loadAllPages() {
   const jsonPath = join(outputDir, "all-pages.json");
   const raw = readFileSync(jsonPath, "utf8");
   return JSON.parse(raw);
+}
+
+function discoverContentSections() {
+  const ruDir = join(rootDir, "content", "ru");
+  const sections = new Set();
+  for (const entry of readdirSync(ruDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    try {
+      readFileSync(join(ruDir, entry.name, "index.md"), "utf8");
+      sections.add(entry.name);
+    } catch {}
+  }
+  return sections;
+}
+
+function readFrontmatterTitle(sectionDir, locale) {
+  const indexPath = join(rootDir, "content", locale, sectionDir, "index.md");
+  try {
+    const raw = readFileSync(indexPath, "utf8");
+    const m = raw.match(/^---\n([\s\S]*?)\n---/);
+    if (m) return yaml.load(m[1]).title || sectionDir;
+  } catch {}
+  return sectionDir;
 }
 
 function buildSiteTree(config, allPages) {
@@ -155,6 +178,22 @@ function buildSectionNav(config, allPages) {
 function generate() {
   const config = loadConfig();
   const allPages = loadAllPages();
+
+  // Auto-discover content folders not in site-tree.config.yaml
+  const configuredIds = new Set(config.order.map((s) => s.id));
+  for (const folderName of discoverContentSections()) {
+    if (!configuredIds.has(folderName)) {
+      config.order.push({
+        id: folderName,
+        path: `/${folderName}/`,
+        title: {
+          ru: readFrontmatterTitle(folderName, "ru"),
+          en: readFrontmatterTitle(folderName, "en"),
+        },
+        dropdown: true,
+      });
+    }
+  }
 
   const siteTree = buildSiteTree(config, allPages);
   const sectionNav = buildSectionNav(config, allPages);

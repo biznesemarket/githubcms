@@ -1,8 +1,8 @@
-import { siteConfig } from "../site.config"
-import type { JsonLd, PageContext } from "./types"
-import { compact, absoluteUrl, sectionIdToSlug } from "./config"
-import { sectionNav } from "../content/section-nav"
-import { t } from "../i18n"
+import { siteConfig } from "../site.config.ts"
+import type { JsonLd, PageContext } from "./types.ts"
+import { compact, absoluteUrl, sectionIdToSlug } from "./config.ts"
+import { sectionNav } from "../content/section-nav.ts"
+import { t } from "../i18n/index.ts"
 
 // ─── Organization ───
 export function createOrganization(): JsonLd {

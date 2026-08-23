@@ -45,18 +45,6 @@ export const en = {
 
   },
 
-  footer: {
-    pages: "Pages",
-    more: "More",
-    home: "Home",
-    blog: "Blog",
-    about: "About",
-    contact: "Contact",
-    templates: "Templates",
-    rss: "RSS Feed",
-    privacy: "Privacy Policy",
-  },
-
   cookie: {
     text: "We use cookies for analytics and to improve your experience. By continuing to use the site, you agree to our",
     accept: "Accept",

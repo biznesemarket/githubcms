@@ -15,20 +15,22 @@ const isFree = !isPro;
 
 export const siteConfig = {
   // Core — site identity
-  name: isRu ? "Мой Сайт" : "My Site",
+  name: "GitHub CMS",
   description: isRu
-    ? "Статический сайт. Markdown → JSON-LD → деплой."
-    : "Static site. Markdown → JSON-LD → deploy.",
+    ? "Статический сайт с AI-видимостью из коробки. Markdown → JSON-LD → деплой за 2 минуты."
+    : "Static site with AI visibility out of the box. Markdown → JSON-LD → deploy in 2 minutes.",
   url: viteEnv?.VITE_SITE_URL || (typeof process !== "undefined" ? process.env.VITE_SITE_URL : undefined) || (typeof process !== "undefined" ? process.env.SITE_URL : undefined) || "https://example.com",
-  defaultImage: "https://pixinlink.ru/1200x630/абстрактный-фон-сайта",
+  // Default Open Graph image — falls back to this URL for pages without cover_image.
+  // TODO: add a local fallback (e.g., /images/default-og.png) in case pixinlink is unreachable.
+  defaultImage: "https://pixinlink.ru/api/v1/1200x630/github-cms-static-site-generator-ai-visibility",
   locale: currentLocale,
   edition: currentEdition,
   isPro,
   isFree,
 
   // Language domains for switch links — derived from VITE_SITE_URL by swapping .com ↔ .ru
-  ruDomain: viteEnv?.VITE_RU_DOMAIN || (viteEnv?.VITE_SITE_URL ? viteEnv.VITE_SITE_URL : "https://example.com"),
-  enDomain: viteEnv?.VITE_EN_DOMAIN || (viteEnv?.VITE_SITE_URL ? viteEnv.VITE_SITE_URL : "https://example.com"),
+  ruDomain: viteEnv?.VITE_RU_DOMAIN || (viteEnv?.VITE_SITE_URL ? viteEnv.VITE_SITE_URL.replace(/\.com$/, ".ru") : "https://example.ru"),
+  enDomain: viteEnv?.VITE_EN_DOMAIN || (viteEnv?.VITE_SITE_URL ? viteEnv.VITE_SITE_URL.replace(/\.ru$/, ".com") : "https://example.com"),
 
   // Payment — terminal key injected at build time via window.TINKOFF_TERMINAL_KEY
   // ⚠️ SECURITY: do NOT use VITE_ prefix for payment credentials.
@@ -36,21 +38,21 @@ export const siteConfig = {
   // Client-side uses window.TINKOFF_TERMINAL_KEY (set by injected <script> tag).
   tinkoffTerminalKey: (typeof window !== "undefined" ? (window as any).TINKOFF_TERMINAL_KEY : "") || process.env.TINKOFF_TERMINAL_KEY || "",
 
-  // Organization (JSON-LD — overridable via env vars, else defaults)
-  // ⚠️ СИНХРОНИЗАЦИЯ: эти же значения дублируются в scripts/inject-seo.mjs → buildOrgJsonLd().
-  // При изменении организации — обновляй ОБА файла, иначе JSON-LD на продакшене будет с неверными данными.
+  // Organization (JSON-LD — overridable via env vars, else neutral placeholders)
+  // ⚠️ Real company data must come from env vars (ORG_NAME, ORG_INN, ...) — never
+  // hardcode production org details in the template.
   orgType: "Organization",
-  orgName: env("ORG_NAME", "[Название организации]"),
-  orgLegalName: env("ORG_LEGAL_NAME", "[Юридическое название]"),
+  orgName: env("ORG_NAME", "Your Company"),
+  orgLegalName: env("ORG_LEGAL_NAME", "Your Company LLC"),
   logoUrl: "/images/logo-200x40.png",
   foundingDate: "2025",
-  inn: env("ORG_INN", "[ИНН]"),
-  kpp: env("ORG_KPP", "[КПП]"),
-  addressLegal: env("ORG_ADDRESS", "[Адрес организации]"),
+  inn: env("ORG_INN", ""),
+  kpp: env("ORG_KPP", ""),
+  addressLegal: env("ORG_ADDRESS", ""),
 
   // Contacts (JSON-LD ContactPoint)
-  phone1: env("ORG_PHONE", "[Телефон]"),
-  email1: env("ORG_EMAIL", "[Email]"),
+  phone1: env("ORG_PHONE", ""),
+  email1: env("ORG_EMAIL", ""),
 
   // Local Business (from site-setup.txt Section 7.5)
   stores: [] as {
@@ -63,11 +65,60 @@ export const siteConfig = {
     hours?: string;
     image?: string;
   }[],
-  priceRange: env("ORG_PRICE_RANGE", "[Ценовой диапазон]"),
+  priceRange: env("ORG_PRICE_RANGE", ""),
   currenciesAccepted: env("ORG_CURRENCY", "RUB"),
   paymentAccepted: env("ORG_PAYMENT", "Online"),
-  areaServed: env("ORG_AREA_SERVED", "[Регион обслуживания]"),
+  areaServed: env("ORG_AREA_SERVED", ""),
 
-  // Social links (JSON-LD sameAs)
-  socialLinks: [] as string[],
+  // Social links (JSON-LD sameAs — from site-setup.txt Section 9)
+  socialLinks: [
+    "https://github.com/hubcms-dot/githubcms",
+  ],
+
+  // Content-Security-Policy (CSP) — injected into index.html at build time by
+  // plugins/csp.mjs. Extend `*Src` arrays with your own domains (payment
+  // providers, CDNs, analytics, etc.). See docs/security/csp-policy.md.
+  csp: {
+    scriptSrc: [
+      "'self'",
+      "'unsafe-inline'",
+      "https://*.t-static.ru",
+      "https://*.tbank.ru",
+      "https://*.tinkoff.ru",
+      "https://*.tcsbank.ru",
+      "https://*.nspk.ru",
+    ],
+    styleSrc: [
+      "'self'",
+      "'unsafe-inline'",
+      "https://*.tinkoff.ru",
+      "https://*.tbank.ru",
+      "https://*.tcsbank.ru",
+      "https://*.nspk.ru",
+      "https://*.t-static.ru",
+    ],
+    imgSrc: [
+      "'self'",
+      "data:",
+      "https:",
+      "https://pixinlink.ru",
+      "https://pixinlink.com",
+      "https://*.tinkoff.ru",
+      "https://*.tbank.ru",
+    ],
+    connectSrc: [
+      "'self'",
+      "https://*.t-static.ru",
+      "https://*.tinkoff.ru",
+      "https://*.tbank.ru",
+      "https://*.tcsbank.ru",
+      "https://*.nspk.ru",
+    ],
+    frameSrc: ["https://*.tbank.ru", "https://*.tinkoff.ru"],
+    other: {
+      "default-src": "'none'",
+      "manifest-src": "'self'",
+      "base-uri": "'self'",
+    },
+  },
 };

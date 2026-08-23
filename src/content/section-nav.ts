@@ -1,4 +1,4 @@
-import { sectionNav as generatedSectionNav } from "../generated/section-nav";
+import { sectionNav as generatedSectionNav } from "../generated/section-nav.ts";
 
 export interface SectionNavArticles {
   [slug: string]: string;

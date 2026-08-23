@@ -1,12 +1,13 @@
 import sanitizeHtml from "sanitize-html";
 
 export const sanitizerOptions = {
-  allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "section", "article", "details", "summary"]),
+  allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "section", "article", "details", "summary", "button"]),
   allowedAttributes: {
     ...sanitizeHtml.defaults.allowedAttributes,
     a: ["href", "name", "rel"],
     img: ["src", "alt", "width", "height", "loading"],
-    "*": ["id", "class", "style"],
+    button: ["type", "data-bs-toggle", "data-bs-target", "data-slide", "data-target", "data-toggle", "aria-expanded", "aria-controls"],
+    "*": ["id", "class", "style", "data-*", "aria-*"],
   },
   // Explicitly allow only https: and mailto: schemes on all URL attributes
   allowedSchemes: ["https", "mailto"],

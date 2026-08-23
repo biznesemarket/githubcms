@@ -8,73 +8,28 @@ import {
 } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import matter from "gray-matter";
-import MarkdownIt from "markdown-it";
-import sanitizeHtml from "sanitize-html";
-import hljs from "highlight.js";
-import { sanitizerOptions } from "./sanitize-config.mjs";
+import { parseBlocks, extractFaq, renderMarkdown } from "../src/markdown/blocks.mjs";
 import { slugify } from "./shared/slugify.mjs";
 
 const rootDir = join(import.meta.dirname, "..");
 const outputDir = join(rootDir, "src", "generated");
 
-// ⚠️ MarkdownIt config + extractBlocks + extractFaq дублируются с src/composables/useMarkdown.ts.
-// При изменении логики парсинга — обновляй ОБА файла.
-const markdown = new MarkdownIt({
-  html: true,
-  linkify: true,
-  typographer: true,
-  highlight(str, lang) {
-    if (lang && hljs.getLanguage(lang)) {
-      try {
-        return hljs.highlight(str, { language: lang }).value;
-      } catch {}
-    }
-    return markdown.utils.escapeHtml(str);
-  },
-});
-
 function normalizeStringArray(value) {
   return Array.isArray(value) ? value.map(String) : [];
 }
 
-// ⚠️ СИНХРОНИЗАЦИЯ: дублируется с src/composables/useMarkdown.ts extractBlocks().
-function extractBlocks(rawContent) {
-  const blocks = {};
-  const markerRegex = /<!--\s*@block:\s*(\S+)\s*-->/gi;
-  const parts = rawContent.split(markerRegex);
-  for (let i = 1; i < parts.length; i += 2) {
-    const name = parts[i];
-    const content = (parts[i + 1] ?? "").trim();
-    if (!content) {
-      blocks[name] = "";
-      continue;
-    }
-    const rendered = markdown.render(content);
-    blocks[name] = sanitizeHtml(rendered, sanitizerOptions);
+// Convert ordered block array from parseBlocks into a name-keyed map while
+// keeping `position` so consumers can render in source order.
+function blocksToMap(blocks) {
+  const map = {};
+  for (const block of blocks) {
+    map[block.name] = {
+      html: block.html,
+      plainText: block.plainText,
+      position: block.position,
+    };
   }
-  return blocks;
-}
-
-// ⚠️ СИНХРОНИЗАЦИЯ: дублируется с src/composables/useMarkdown.ts extractFaq().
-function extractFaq(body, blocks) {
-  const hasFaq =
-    blocks.faq ||
-    body.match(/###?\s*FAQ/i) ||
-    body.match(/<!--\s*@block:\s*faq\s*-->/i);
-  if (!hasFaq) return [];
-
-  const items = [];
-  const qaRegex = /\*\*Q:\s*(.+?)\*\*\s*([\s\S]*?)(?=\*\*Q:\s*|$)/gi;
-  let match;
-
-  while ((match = qaRegex.exec(body)) !== null) {
-    items.push({
-      question: match[1].trim(),
-      answer: match[2].replace(/^\s*\*\*A:\s*\*\*?\s*/i, "").trim(),
-    });
-  }
-
-  return items;
+  return map;
 }
 
 const markdownCache = new Map();
@@ -89,24 +44,28 @@ function toContentFile(absolutePath, relativePath) {
       frontmatter.slug || slugify(frontmatter.title || filename.replace(/\.md$/, "")),
     ).trim();
 
-  if (slug && !/^[a-z0-9-]+$/.test(slug)) {
+  if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     console.warn(
-      `Warning: slug "${slug}" in ${relativePath} contains invalid characters`,
+      `Warning: slug "${slug}" in ${relativePath} must be kebab-case (lowercase alphanumeric with hyphens)`,
     );
   }
 
-  const blocks = extractBlocks(parsed.content);
-  const faqItems = extractFaq(parsed.content, blocks);
-  const bodyWithoutBlocks = parsed.content.replace(
-    /<!--\s*@block:\s*\S+\s*-->/g,
-    "",
-  );
+  const blockResult = parseBlocks(parsed.content);
+  for (const warning of blockResult.legacyWarnings) {
+    console.warn(`Legacy marker in ${relativePath}: ${warning}`);
+  }
+  for (const error of blockResult.errors) {
+    console.warn(`Block parsing issue in ${relativePath}: ${error}`);
+  }
 
-  const cacheKey = `${relativePath}:${bodyWithoutBlocks.length}`;
+  const blocks = blocksToMap(blockResult.blocks);
+  const faqBlock = blockResult.blocks.find((b) => b.name === "faq");
+  const faqItems = extractFaq(faqBlock?.markdown);
+
+  const cacheKey = `${relativePath}:${blockResult.body.length}`;
   let html = markdownCache.get(cacheKey);
   if (!html) {
-    const unsafeHtml = markdown.render(bodyWithoutBlocks);
-    html = sanitizeHtml(unsafeHtml, sanitizerOptions);
+    html = renderMarkdown(blockResult.body);
     markdownCache.set(cacheKey, html);
     if (markdownCache.size > 500) {
       let evicted = 0;
@@ -117,7 +76,7 @@ function toContentFile(absolutePath, relativePath) {
     }
   }
 
-  const wordCount = bodyWithoutBlocks.split(/\s+/).filter(Boolean).length;
+  const wordCount = blockResult.body.split(/\s+/).filter(Boolean).length;
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
   const isRawHtml = frontmatter.raw_html === true;

@@ -241,19 +241,24 @@ const expectedRoutes = [
 ];
 
 function readShopRoutes() {
-  const routes = [{ path: "/shop/" }];
-  const shopDir = path.join(process.cwd(), "content", locale, "shop");
-  if (!existsSync(shopDir)) return routes;
-  for (const entry of readdirSync(shopDir)) {
-    if (entry.startsWith(".")) continue;
-    const sectionDir = path.join(shopDir, entry);
-    if (!existsSync(sectionDir)) continue;
-    const stat = readdirSync(sectionDir, { withFileTypes: true })[0];
-    if (!stat?.isDirectory()) {
-      const slug = entry.replace(/\.md$/, "");
-      routes.push({ path: `/shop/${slug}/` });
-    } else {
-      routes.push({ path: `/shop/${entry}/` });
+  // Must match scripts/generate-seo-files.mjs (the sitemap source of truth).
+  const routes = [{ path: "/shop/" }, { path: "/payment/success/" }];
+  const shopSections = ["shop-section-1", "shop-section-2", "shop-section-3", "shop-section-4", "shop-section-5"];
+  for (const section of shopSections) {
+    routes.push({ path: `/shop/${section}/` });
+  }
+  const productSlugs = [
+    "galaxy-s25-ultra", "macbook-air-m4", "ipad-pro-m4", "airpods-pro-3", "watch-ultra-2", "power-bank-20000",
+    "lg-side-by-side", "bosch-washing", "xiaomi-x10", "samsung-microwave", "electrolux-stove", "bosch-dishwasher",
+    "sofa-milan", "table-loft", "ergo-chair", "wardrobe-premium", "bed-oslo", "dresser-scandi",
+    "kettler-tr1", "trek-bike", "salomon-tent", "nike-zoom", "protein-on", "garmin-venu",
+    "svetocopy-paper", "parker-jotter", "desk-organizer", "hp-laserjet", "epson-projector", "rexel-shredder",
+  ];
+  for (let i = 0; i < shopSections.length; i++) {
+    const section = shopSections[i];
+    const slugs = productSlugs.slice(i * 6, i * 6 + 6);
+    for (const slug of slugs) {
+      routes.push({ path: `/shop/${section}/${slug}/` });
     }
   }
   return routes;

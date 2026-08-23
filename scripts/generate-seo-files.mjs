@@ -205,20 +205,23 @@ const routes = [
   ...readTagRoutes(),
   ...readPaginationRoutes(),
   ...(isPro ? [
-  // ⚠️ Hardcoded product routes — must match src/routes.ts product slugs.
-  // TODO: generate from shared product data module to keep in sync.
-  // Shop routes
+  // ⚠️ Shop routes must match src/routes.ts + scripts/inject-seo.mjs product slugs.
+  // Shop sections
   { path: "/shop/", lastmod: undefined },
   ...["shop-section-1","shop-section-2","shop-section-3","shop-section-4","shop-section-5"].flatMap(s => [
     { path: `/shop/${s}/`, lastmod: undefined },
   ]),
   // Product detail pages
-  { path: "/shop/shop-section-1/galaxy-s25-ultra/", lastmod: undefined },
-  { path: "/shop/shop-section-1/macbook-air-m4/", lastmod: undefined },
-  { path: "/shop/shop-section-1/ipad-pro-m4/", lastmod: undefined },
-  { path: "/shop/shop-section-1/airpods-pro-3/", lastmod: undefined },
-  { path: "/shop/shop-section-1/watch-ultra-2/", lastmod: undefined },
-  { path: "/shop/shop-section-1/power-bank-20000/", lastmod: undefined },
+  ...["shop-section-1","shop-section-2","shop-section-3","shop-section-4","shop-section-5"].flatMap((s, i) => {
+    const slugs = [
+      "galaxy-s25-ultra", "macbook-air-m4", "ipad-pro-m4", "airpods-pro-3", "watch-ultra-2", "power-bank-20000",
+      "lg-side-by-side", "bosch-washing", "xiaomi-x10", "samsung-microwave", "electrolux-stove", "bosch-dishwasher",
+      "sofa-milan", "table-loft", "ergo-chair", "wardrobe-premium", "bed-oslo", "dresser-scandi",
+      "kettler-tr1", "trek-bike", "salomon-tent", "nike-zoom", "protein-on", "garmin-venu",
+      "svetocopy-paper", "parker-jotter", "desk-organizer", "hp-laserjet", "epson-projector", "rexel-shredder",
+    ];
+    return slugs.slice(i * 6, i * 6 + 6).map(slug => ({ path: `/shop/${s}/${slug}/`, lastmod: undefined }));
+  }),
   // Payment
   { path: "/payment/success/", lastmod: undefined },
   ] : []),

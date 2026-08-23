@@ -1,8 +1,0 @@
-# Article Template — Compact Style
-
-## How to Use
-1. `{INPUT}` = article topic
-2. `{KEYWORDS}` = keywords
-3. Send to ChatGPT → receive HTML → paste into content/en/blog/
-
-Generate a compact article HTML on: "{INPUT}{KEYWORDS}". HTML ONLY. 8 sections. Compact style — tables, code blocks, fact cards. var(--color-*), Bootstrap 5.

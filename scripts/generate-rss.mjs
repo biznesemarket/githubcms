@@ -4,23 +4,33 @@ import { loadProjectEnv } from "./shared/load-env.mjs";
 
 loadProjectEnv();
 
-function loadArticles() {
-  const generatedPath = join(process.cwd(), "src", "generated", "articles.ts");
+function loadAllPages() {
+  const generatedPath = join(process.cwd(), "src", "generated", "all-pages.json");
   const source = readFileSync(generatedPath, "utf8");
-  const match = source.match(/export const articles = (\[[\s\S]*\])\s*as const/);
-  if (!match) throw new Error("Could not parse articles.ts");
   try {
-    return JSON.parse(match[1]);
+    return JSON.parse(source);
   } catch (e) {
-    throw new Error(`Failed to parse articles.ts JSON: ${e.message}`);
+    throw new Error(`Failed to parse all-pages.json: ${e.message}`);
   }
 }
 
-const articles = loadArticles();
-const locale = process.env.VITE_LOCALE || "ru";
-const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || "http://localhost:5173").replace(/\/+$/, "");
+const allPages = loadAllPages();
+const articles = allPages.filter((p) => p.section === "blog");
+
+function loadSiteConfig() {
+  const configPath = join(process.cwd(), "src", "generated", "site-config.json");
+  try {
+    return JSON.parse(readFileSync(configPath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+const siteConfig = loadSiteConfig();
+const locale = siteConfig?.locale || process.env.VITE_LOCALE || "ru";
+const siteUrl = (siteConfig?.siteUrl || process.env.VITE_SITE_URL || process.env.SITE_URL || "http://localhost:5173").replace(/\/+$/, "");
 const isRu = locale === "ru";
-const siteName = process.env.VITE_SITE_NAME || (isRu ? "Мой Сайт" : "My Site");
+const siteName = process.env.VITE_SITE_NAME || siteConfig?.siteName || (isRu ? "Мой Сайт" : "My Site");
 const siteDescription = process.env.VITE_SITE_DESCRIPTION || (isRu
   ? "Статический сайт. Markdown в JSON-LD и деплой."
   : "Static site. Markdown to JSON-LD and deploy.");

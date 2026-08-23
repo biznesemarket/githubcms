@@ -1,4 +1,4 @@
-import { siteTree as generatedSiteTree } from "../generated/site-tree";
+import { siteTree as generatedSiteTree } from "../generated/site-tree.ts";
 
 export interface SiteTreePage {
   slug: string;
@@ -23,7 +23,7 @@ export interface SiteTreeData {
   sections: SiteTreeSection[];
 }
 
-export const siteTree: SiteTreeData = generatedSiteTree as SiteTreeData;
+export const siteTree: SiteTreeData = generatedSiteTree as unknown as SiteTreeData;
 
 export function findSectionById(id: string): SiteTreeSection | undefined {
   return siteTree.sections.find((s) => s.id === id);
