@@ -8,21 +8,42 @@ order:
     title:
       ru: Главная
       en: Home
-    component: PageView
-    props:
-      slug: "home-variant-1"
+    dropdown: true
 
   - id: about
     path: /about/
     title:
       ru: О компании
       en: About
+    dropdown: true
 
-  - id: service
-    path: /service/
+  - id: section-geo
+    path: /section-geo/
     title:
-      ru: Наш Сервис
-      en: Our Service
+      ru: GEO / AI-видимость
+      en: GEO / AI Visibility
+    dropdown: true
+
+  - id: section-devops
+    path: /section-devops/
+    title:
+      ru: DevOps / Деплой
+      en: DevOps / Deploy
+    dropdown: true
+
+  - id: section-content
+    path: /section-content/
+    title:
+      ru: Контент / Markdown
+      en: Content / Markdown
+    dropdown: true
+
+  - id: shop
+    path: /shop/
+    title:
+      ru: Магазин
+      en: Shop
+    dropdown: true
 
   - id: blog
     path: /blog/
@@ -38,23 +59,30 @@ order:
       en: Contact
     dropdown: false
 
+  - id: templates
+    path: /templates/
+    title:
+      ru: Шаблоны
+      en: Templates
+    dropdown: false
+
 # Slugs to exclude from routing (content blocks, not standalone pages)
 skipSlugs:
   - blog-hero
 
-# Organization data for JSON-LD schema.
+# Organization data for JSON-LD schema (moved from hardcoded source files).
 # Override via env vars: ORG_NAME, ORG_LEGAL_NAME, ORG_INN, ORG_KPP, ORG_ADDRESS,
 # ORG_PHONE, ORG_EMAIL, ORG_PRICE_RANGE, ORG_CURRENCY, ORG_PAYMENT, ORG_AREA_SERVED.
 org:
-  name: "[Название вашей организации]"
-  legalName: "[Юридическое название]"
+  name: ООО «ФОНИИ»
+  legalName: ООО «ФОНИИ»
   foundingDate: "2025"
-  inn: "[ИНН]"
-  kpp: "[КПП]"
-  address: "[Адрес]"
-  phone: "[Телефон]"
-  email: "[Email]"
-  priceRange: "[Ценовой диапазон]"
+  inn: "7720943604"
+  kpp: "772001001"
+  address: "111141, г. Москва, пр-кт Зелёный, д 3а, стр. 1"
+  phone: "+7 (495) 324-30-88"
+  email: "info@fonai.ru"
+  priceRange: от 0 до 49000 ₽
   currenciesAccepted: RUB
   paymentAccepted: Online
-  areaServed: "[Регион]"
+  areaServed: Россия, СНГ
