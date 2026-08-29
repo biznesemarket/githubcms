@@ -1,14 +1,14 @@
-# Шаблон статического сайта
+# GitHub CMS — шаблон статического сайта
 
-Готовый шаблон для создания статического сайта на Vue 3 + Vite SSG с контентом в Markdown.
+Готовый шаблон для создания статического сайта на Vue 3 + Vite SSG с контентом в Markdown. Двуязычный (RU/EN), с SEO-инфраструктурой из коробки.
 
 ## Что внутри
 
-- **5 страниц:** Главная, О компании, Наш Сервис, Блог, Контакты
-- **20 статей блога** — темы о продвижении программных продуктов
+- **Блог** — статьи в `content/{ru,en}/blog/*.md` с YAML frontmatter (title, description, slug, date) и @block-разметкой (hero, answer-first, key-facts, faq, cta)
+- **Страницы** — about, contact, privacy, home (каталоги с `index.md`, рендер полной ширины)
 - **2 языка:** Русский и Английский (переключатель RU/EN)
-- **SEO из коробки:** JSON-LD Schema.org, sitemap, Open Graph, RSS
-- **Bootstrap 5** адаптивная вёрстка
+- **SEO из коробки:** JSON-LD Schema.org, sitemap.xml, Open Graph, RSS, robots.txt, meta-инъекция
+- **Bootstrap 5** адаптивная вёрстка, тёмный navbar, hero-секции
 
 ## Быстрый старт
 
@@ -23,33 +23,40 @@ npm run dev
 
 ```
 content/{ru,en}/
-  home/       — Главная страница
-  about/      — О компании
-  service/    — Описание продукта/сервиса
-  blog/       — Статьи блога
-  contact/    — Контакты
-  prompt-templates/ — Шаблоны для AI-генерации контента
-
+  blog/       — статьи блога (имя файла: ГГГГ-ММ-ДД-slug.md)
+  about/      — страница «О компании»
+  contact/    — страница «Контакты»
+  privacy/    — политика конфиденциальности
+  home/       — главная страница
+  pages/      — дополнительные страницы (home-variant-1 и др.)
 src/
   pages/      — Vue компоненты
-  components/ — Общие компоненты (navbar, footer)
-  i18n/       — Переводы интерфейса
+  components/ — общие компоненты (navbar, footer)
+  i18n/       — переводы интерфейса (ru.ts, en.ts)
   generated/  — АВТО-ГЕНЕРАЦИЯ, не редактировать
 ```
 
 ## Как наполнить контентом
 
-1. Откройте файл в `content/ru/` или `content/en/`
-2. Найдите плейсхолдеры вида `[Напишите ... — до N символов]`
-3. Замените на ваш текст
-4. Запустите `npm run build` для production-сборки
+1. Создайте файл `content/ru/blog/ГГГГ-ММ-ДД-slug.md` (и английскую версию в `content/en/blog/`)
+2. Заполните frontmatter: `title`, `description`, `slug`, `date`
+3. Напишите текст в Markdown
+4. Проверьте и соберите:
+
+```bash
+npm run validate:content
+npm run build
+```
+
+Каждая статья должна существовать в обеих локалях (паритет проверяется `validate:content`).
 
 ## Деплой
 
 ```bash
 npm run build
-# Загрузите папку dist/ на ваш сервер (nginx, GitHub Pages, Netlify)
 ```
+
+Загрузите папку `dist/` на любой статический хостинг (nginx, GitHub Pages, Netlify, Vercel).
 
 ## Лицензия
 
